@@ -2633,9 +2633,14 @@ function renderDecks(){
   {const others=cats.filter(d=>!BEHOV.includes(d)&&d!=="Eksamen"&&d!==MINE&&d!==LAST).concat(cats.includes(LAST)?[LAST]:[]);
    const op=(d,lab)=>`<option value="${escH(d)}"${d===deck?" selected":""}>${escH(lab||d)} (${count(d)})</option>`;
    const cur=deck===PICK?"Valgte temaer":deck==="Alle"?"Alle kategorier":deck;
-   const fs=document.createElement("label");fs.className="fcsel";
-   fs.innerHTML=`<span class="fcselv">${escH(cur)} <span style="opacity:.6">${count(deck)}</span></span><select aria-label="Velg kategori">${op("Alle","Alle kategorier")}${op(MINE)}${picked.size?op(PICK,"Valgte temaer"):""}<optgroup label="Grunnleggende behov">${BEHOV.map(d=>op(d,d===BEHOV[0]?"Grunnleggende behov (generelt)":d)).join("")}</optgroup><optgroup label="Andre temaer">${others.map(d=>op(d)).join("")}</optgroup></select>`;
-   el.appendChild(fs);fs.querySelector("select").onchange=e=>{deck=e.target.value;buildOrder(false);renderDecks();renderCard()}}
+   const arr='<svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+   const nA=CARDS.filter(c=>!known.has(cid(c))).length,nK=CARDS.length-nA;
+   const wrap=document.createElement("div");wrap.className="fc-sels";
+   wrap.innerHTML=`<label class="pt-sel"><span class="pt-sel-l">Vis</span><select id="fcVis" aria-label="Vis kort"><option value="all"${!onlyAgain&&!onlyKnown?" selected":""}>Alle kort</option><option value="again"${onlyAgain?" selected":""}>Ikke kan (${nA})</option><option value="known"${onlyKnown?" selected":""}>Kan (${nK})</option></select>${arr}</label>`;
+   const fs=document.createElement("label");fs.className="pt-sel";
+   fs.innerHTML=`<span class="pt-sel-l">Tema</span><select aria-label="Velg tema">${op("Alle","Alle kategorier")}${op(MINE)}${picked.size?op(PICK,"Valgte temaer"):""}<optgroup label="Grunnleggende behov">${BEHOV.map(d=>op(d,d===BEHOV[0]?"Grunnleggende behov (generelt)":d)).join("")}</optgroup><optgroup label="Andre temaer">${others.map(d=>op(d)).join("")}</optgroup></select>${arr}`;
+   wrap.prepend(fs);el.appendChild(wrap);fs.querySelector("select").onchange=e=>{deck=e.target.value;buildOrder(false);renderDecks();renderCard()};
+   wrap.querySelector("#fcVis").onchange=e=>{const v=e.target.value;onlyAgain=v==="again";onlyKnown=v==="known";buildOrder(false);renderDecks();renderCard()}}
   const bs=document.getElementById("bsel");if(bs)bs.onchange=()=>{deck=bs.value;buildOrder(false);renderDecks();renderCard()};
   el.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{deck=b.dataset.d;buildOrder(false);renderDecks();renderCard()});
   document.getElementById("onlyKnown").onclick=()=>{onlyKnown=!onlyKnown;if(onlyKnown){onlyAgain=false;deck="Alle"}buildOrder(false);renderDecks();renderCard()};
@@ -3867,7 +3872,7 @@ draw();})();
   const row=(k,t,n,on,ic)=>`<button type="button" class="nvs" data-k="${E(k)}"${on?' aria-current="true"':""}>${ic?`<span class="lic">${ic}</span>`:""}<span>${E(t)}</span>${n!=null?`<em>${n}</em>`:""}</button>`;
   function cases(){const g=c=>c.sgroup||c.group,gs=[...new Set(CASES.map(g))];
     sub("Caser","caser",gs.map(x=>`<h3 class="nvg">${E(x)}</h3>`+CASES.filter(c=>g(c)===x).map(c=>row(c.id,c.label||c.name,null,now()==="caser"&&c.id===current,caseIcon(c))).join("")).join(""),id=>{current=id;S.set("syg-case",id);renderList();renderCase();go("caser")})}
-  function decks(){const os=[...document.querySelectorAll(".fcsel select option")];
+  function decks(){const os=[...document.querySelectorAll(".fc-sels .pt-sel:first-child select option")];
     sub("Flashcards","kort",os.map(o=>{const m=o.textContent.match(/^(.*) \((\d+)\)$/);return row(o.value,m?m[1]:o.textContent,m?m[2]:null,now()==="kort"&&deck===o.value)}).join(""),k=>{deck=k;onlyAgain=false;onlyKnown=false;buildOrder(false);renderDecks();go("kort")})}
   $("navOpen").onclick=()=>{$("navAcct").textContent=$("acctBtn").textContent;$("navAcct").hidden=$("acctBtn").hidden;D.showModal();document.documentElement.style.overflow="hidden";main()};
   D.addEventListener("close",()=>{document.documentElement.style.overflow="";$("navOpen").focus({preventScroll:true})});
@@ -3905,7 +3910,7 @@ draw();})();
         ["qz","Quiz","Flervalg fra hele pensum","quiz"],
         ["ov","Oversikt","Kommandoord, prosessen og normalverdier","guide"]]]];
     const arrow='<svg class="hm-arr" viewBox="0 0 10 18" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 9 9l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    H.innerHTML=`<div class="hm-hero"><p class="hm-kick">Grunnleggende sykepleie</p><h1 class="hm-h">Eksamenstrening</h1><p class="hm-lead">Øv på korte caser, finn feilene sensor trekker for, og skriv svar på typiske eksamensspørsmål.</p></div>
+    H.innerHTML=`<div class="hm-hero"><p class="hm-kick">Grunnleggende sykepleie</p><h1 class="hm-h">Eksamenstrening</h1></div>
       <div class="hm-cols">${rows.map(([g,r])=>`<section class="hm-grp"><h2 class="hm-g">${g}</h2>${r.map(([k,t,d,go])=>`<button type="button" class="hm-row" data-go="${go}"><span class="hm-ic">${ic(I[k])}</span><span class="hm-tx"><span class="hm-t">${t}</span><span class="hm-d">${d}</span></span>${arrow}</button>`).join("")}</section>`).join("")}</div>`;
     H.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const g=b.dataset.go;
       if(g.startsWith("utd:")){show("utd");const m=g.slice(4);const t=document.querySelector(`[data-umode="${m}"]`);t&&t.click()}
@@ -4151,6 +4156,17 @@ body.on-hjem header.top{display:none}
 .pt-sel select{flex:1;appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);padding:12px 22px 12px 0;cursor:pointer;min-width:0}
 .pt-sel select:focus{outline:none}.pt-sel:focus-within{box-shadow:0 0 0 2px var(--purple)}
 .pt-sel svg{position:absolute;right:14px;pointer-events:none;color:var(--ink)}
+.fc-top>.chip[data-d],.fc-top>.bsel,.fc-top>.bchip,.fc-top>#onlyAgain,.fc-top>#onlyKnown,.fc-top .fcsel{display:none!important}
+.fc-sels{display:flex;flex-wrap:wrap;gap:12px;width:100%;justify-content:center}.fc-sels .pt-sel{margin:0;flex:1 1 260px;max-width:360px}.fc-sels .pt-sel:first-child{max-width:420px}
+.fc-top .minerow{justify-content:center;border-bottom:0!important;width:100%}
+.pt-intro{display:none!important}
+.dot{border:0!important}.dot[style*="FFFFFF"],.dot[style*="ffffff"]{box-shadow:inset 0 0 0 1px #C8C8C8}
+.u-filter .ufrow button,.u-layout .u-filter .ufrow button{border:0!important;box-shadow:none!important;background:none!important}
+.u-filter .ufrow button[aria-pressed="true"],.u-layout .u-filter .ufrow button[aria-pressed="true"],.u-filter .ufrow [data-uf="all"][aria-pressed="true"],.u-layout .u-filter .ufrow [data-uf="all"][aria-pressed="true"]{background:#F4F4F5!important;color:var(--purple)!important;font-weight:500}
+.u-filter .ufrow button:hover{background:#F7F7F8!important}
+.u-filter [data-uf],.u-layout .u-filter [data-uf]{border:0!important;box-shadow:none!important;background:none!important}
+.u-filter [data-uf][aria-pressed="true"],.u-layout .u-filter [data-uf][aria-pressed="true"]{background:#F4F4F5!important;color:var(--purple)!important;font-weight:500}
+.u-filter [data-uf]:hover{background:#F7F7F8!important}
 /* Øving */
 #v-utd .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:0;width:100%;max-width:560px}#v-utd .seg button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px 12px;font-size:13px;line-height:1.2;white-space:nowrap;min-width:0}#v-utd .seg button svg{display:block;width:24px;height:24px}#v-utd .seg button span{overflow:hidden;text-overflow:ellipsis;max-width:100%}@media (min-width:700px){#v-utd .seg button{font-size:14px}}@media (max-width:380px){#v-utd .seg button{font-size:11.5px;letter-spacing:-.01em}}
 .pt-nav .pt-meta{white-space:nowrap;margin:0}
