@@ -3894,20 +3894,19 @@ draw();})();
     const hen=CASES.find(c=>c.id==="eksamen-2026-nov");
     const rows=[
       ["Øv",[
-        ["mc","Mini-caser",(PT.MC.length)+" korte pasienthistorier med raske spørsmål","utd:MC"],
-        ["ff","Finn feilen","Bli sensor og finn det som trekker ned","utd:FF"],
-        ["eq","Eksamensspørsmål","Spørsmålene som går igjen, med sjekkliste","utd:EQ"]]],
+        ["mc","Mini-caser","Korte pasienthistorier, raske spørsmål","utd:MC"],
+        ["ff","Finn feilen","Se svaret med sensors øyne","utd:FF"],
+        ["eq","Eksamensspørsmål","Typiske oppgaver med sjekkliste","utd:EQ"]]],
       ["Caser",[
-        ...(hen?[["ex","Ordinær eksamen 2026","Henny Karlsen, med løsningsforslag og flervalg","case:eksamen-2026-nov"]]:[]),
-        ["cs","Alle caser",CASES.length+" caser og eksamener i eksamensformat","caser"]]],
+        ...(hen?[["ex","Ordinær eksamen 2026","Henny Karlsen, med løsningsforslag","case:eksamen-2026-nov"]]:[]),
+        ["cs","Alle caser",CASES.length+" caser og tidligere eksamener","caser"]]],
       ["Repeter",[
         ["fc","Flashcards",cnt(typeof CARDS!=="undefined"?CARDS:null,"kort med fagbegreper")||"Kort med fagbegreper","kort"],
-        ["qz","Quiz","Flervalgsspørsmål med fasit, blandet fra hele pensum","quiz"],
-        ["ov","Oversikt","Kommandoord, sykepleieprosessen og tall du bør kunne","guide"]]]];
+        ["qz","Quiz","Flervalg fra hele pensum","quiz"],
+        ["ov","Oversikt","Kommandoord, prosessen og normalverdier","guide"]]]];
     const arrow='<svg class="hm-arr" viewBox="0 0 10 18" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 9 9l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    H.innerHTML=`<div class="hm-hero"><p class="hm-kick">Grunnleggende sykepleie</p><h1 class="hm-h">Eksamenstrening</h1><p class="hm-lead">Øv på korte caser, finn feilene sensor trekker for, og skriv svar på typiske eksamensspørsmål.</p>
-      <button type="button" class="btn primary hm-start" data-go="utd:MC">Start med mini-caser</button></div>
-      ${rows.map(([g,r])=>`<section class="hm-grp"><h2 class="hm-g">${g}</h2>${r.map(([k,t,d,go])=>`<button type="button" class="hm-row" data-go="${go}"><span class="hm-ic">${ic(I[k])}</span><span class="hm-tx"><span class="hm-t">${t}</span><span class="hm-d">${d}</span></span>${arrow}</button>`).join("")}</section>`).join("")}`;
+    H.innerHTML=`<div class="hm-hero"><p class="hm-kick">Grunnleggende sykepleie</p><h1 class="hm-h">Eksamenstrening</h1><p class="hm-lead">Øv på korte caser, finn feilene sensor trekker for, og skriv svar på typiske eksamensspørsmål.</p></div>
+      <div class="hm-cols">${rows.map(([g,r])=>`<section class="hm-grp"><h2 class="hm-g">${g}</h2>${r.map(([k,t,d,go])=>`<button type="button" class="hm-row" data-go="${go}"><span class="hm-ic">${ic(I[k])}</span><span class="hm-tx"><span class="hm-t">${t}</span><span class="hm-d">${d}</span></span>${arrow}</button>`).join("")}</section>`).join("")}</div>`;
     H.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const g=b.dataset.go;
       if(g.startsWith("utd:")){show("utd");const m=g.slice(4);const t=document.querySelector(`[data-umode="${m}"]`);t&&t.click()}
       else if(g.startsWith("case:")){current=g.slice(5);S.set("syg-case",current);renderList();renderCase();show("caser")}
@@ -4135,7 +4134,12 @@ body.on-hjem header.top{display:none}
 .hm-ic{flex:none;width:28px;height:28px;color:var(--purple)}.hm-ic svg{display:block;width:100%;height:100%}
 .hm-tx{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.hm-t{font-size:19px}.hm-d{font-size:14.5px;color:var(--muted);line-height:1.4}
 .hm-arr{flex:none;color:var(--ink)}
-@media (min-width:861px){.hm-h{font-size:52px}}
+@media (min-width:861px){
+ #v-hjem{max-width:none}.hm-hero{padding:56px 0 48px}.hm-h{font-size:48px}.hm-lead{margin:0}
+ .hm-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0 56px}.hm-grp{margin-top:40px}
+ .hm-g{padding-bottom:12px;border-bottom:1px solid var(--ink-line,var(--line))}
+ .hm-row{padding:20px 0;align-items:flex-start}.hm-ic{width:24px;height:24px;margin-top:2px}.hm-t{font-size:18px}.hm-arr{display:none}
+}
 /* Øving */
 #v-utd .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:0;width:100%;max-width:560px}#v-utd .seg button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px 12px;font-size:13px;line-height:1.2;white-space:nowrap;min-width:0}#v-utd .seg button svg{display:block;width:24px;height:24px}#v-utd .seg button span{overflow:hidden;text-overflow:ellipsis;max-width:100%}@media (min-width:700px){#v-utd .seg button{font-size:14px}}@media (max-width:380px){#v-utd .seg button{font-size:11.5px;letter-spacing:-.01em}}
 .pt-nav .pt-meta{white-space:nowrap;margin:0}
