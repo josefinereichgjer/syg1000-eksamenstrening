@@ -327,7 +327,7 @@ header.top .eyebrow{color:var(--head-on-bg)!important}
 .ub>div:first-child h4{font-size:11.5px!important}
 .ub h4{border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:8px!important;font-family:var(--f-mono);font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin:0 0 4px;font-weight:500}
 .ub p{margin:0}
-.ub p.bt{font-size:1.2em;line-height:1.35;padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.ub p.bt{font-size:1.2em;line-height:1.35;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .ub p.bw::first-letter{text-transform:uppercase}
 .ub p.bw{margin-top:20px;line-height:1.35;font-size:.92em;color:var(--green)}
 .ub .bx{margin-top:28px;display:grid;gap:8px;font-size:.85em;line-height:1.4;color:var(--muted)}
@@ -601,7 +601,7 @@ ul.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;
     <div class="guide2">
 
       <details class="gsec"><summary><span class="gt">Kommandoordene: hva sensor forventer</span><span class="gs">Beskriv, forklar, gjør rede for – og poengene</span></summary><div class="gbody">
-        <div class="tscroll"><table class="pts">
+        <div class="tscroll"><table class="kmd pts">
           <tr><th>Ord</th><th>Vekt</th><th>Hva du skal gjøre</th><th>Typisk oppgave</th></tr>
           <tr><td><b>Beskriv</b></td><td>10 %</td><td>Fortell <i>hva</i>. Bruk konkrete eksempler fra caset, hele setninger og fagbegreper.</td><td>Hvilke behov er påvirket? Skriv fem sykepleiediagnoser. Hva innebærer autonomi?</td></tr>
           <tr><td><b>Forklar</b></td><td>15 %</td><td>Fortell <i>hva</i>, <i>hvordan</i> og <i>hvorfor</i>. Vis sammenhenger og fysiologi.</td><td>Forklar fire observasjoner av respirasjon. Hvordan påvirker inaktivitet sirkulasjonen?</td></tr>
@@ -2448,10 +2448,9 @@ function renderCase(){
   if(c.pdf){pane.innerHTML=`<article class="journal"><div class="jhead"><span class="cicon">${caseIcon(c)}</span><h2>${c.name}</h2><span class="meta">${c.group} · s. 5–7</span></div><div class="pdfpages">${c.pdf.map((p,k)=>`<img src="${p}" alt="${c.name}, side ${k+5}" loading="lazy">`).join("")}</div></article>`;return}
   pane.className=X?"ex-"+X.stage:"";
   pane.innerHTML=(X?exBar(c,X):"")+`<article class="journal">
-    <div class="jhead"><span class="cicon">${caseIcon(c)}</span><h2>${c.name}</h2><span class="meta">${c.group!=="Pasientcaser"?c.group+" · ":""}${c.setting} · ${c.tasks.length} oppgaver</span>${!X&&examable(c)?`<button class="btn primary exbtn" id="exOpen" type="button">⏱ Eksamensmodus</button>`:""}</div>
+    <div class="jhead"><span class="cicon">${caseIcon(c)}</span><h2>${c.name}</h2><span class="meta">${c.group!=="Pasientcaser"?c.group+" · ":""}${c.setting} · ${c.tasks.length} oppgaver</span>${!X&&examable(c)?`<button class="btn primary exbtn" id="exOpen" type="button">⏱︎ Eksamensmodus</button>`:""}</div>
     <div class="jbody${c.vitals.length?"":" novitals"}${c.jcls?" "+c.jcls:""}"><div class="story" data-hlcase="${c.id}">${hlStory(c)}</div>
     ${(()=>{const v=c.vitals.length?`<aside class="vitals"><h3>Observasjoner</h3><dl>${c.vitals.map(v=>`<div><dt>${v[0]}</dt><dd>${v[1]}</dd></div>`).join("")}</dl></aside>`:"";return v})()}</div>
-    <div class="terms"><h3>Fagbegreper du bør bruke i svarene</h3><div class="chips">${c.terms.map(t=>`<span class="chip">${t}</span>`).join("")}</div></div>
   </article>
   <div class="tasks">${c.tasks.map((t,i)=>{
     const key=X?`syg-exm-${c.id}-${i}`:`syg-ans-${c.id}-${i}`;
@@ -2500,7 +2499,7 @@ const exWordsOf=c=>c.tasks.reduce((n,t,i)=>t.mc?n:n+ansWords(ansPlain(S.get(`syg
 function exStop(){clearInterval(exTick);exTick=null}
 function exBar(c,X){
   if(X.stage==="setup"){const opts=[[60,"1 time"],[120,"2 timer"],[180,"3 timer"],[240,"4 timer"],[0,"Uten tid"]];
-    return `<div class="exbar exsetup"><div class="exh"><b>⏱ Eksamensmodus</b><span>${c.tasks.length} oppgaver</span></div>
+    return `<div class="exbar exsetup"><div class="exh"><b>⏱︎ Eksamensmodus</b><span>${c.tasks.length} oppgaver</span></div>
       <p>Du ser caset og oppgavene, men løsningsforslagene er skjult til du leverer. Svarene lagres underveis og blandes ikke med de vanlige svarene dine. Når tiden er ute, leveres eksamen automatisk.</p>
       <div class="extimes" role="group" aria-label="Velg tid">${opts.map(o=>`<button type="button" class="chip" data-dur="${o[0]}" aria-pressed="${X.dur===o[0]}">${o[1]}</button>`).join("")}</div>
       <div class="exrow"><button class="btn primary" id="exGo" type="button">Start eksamen</button><button class="btn" id="exQuit" type="button">Avbryt</button></div></div>`}
@@ -2522,9 +2521,9 @@ function exWire(c,X){
     q("exGo").onclick=()=>{c.tasks.forEach((_,i)=>S.set(`syg-exm-${c.id}-${i}`,""));X.stage="run";X.start=Date.now();exSave();renderCase();window.scrollTo(0,0)};
     q("exQuit").onclick=exQuit;return}
   if(X.stage==="run"){
-    const tick=()=>{const el=q("exClock");if(!X.dur){if(el)el.textContent="⏱ "+exFmt(Date.now()-X.start);return}
+    const tick=()=>{const el=q("exClock");if(!X.dur){if(el)el.textContent="⏱︎ "+exFmt(Date.now()-X.start);return}
       const left=X.start+X.dur*60000-Date.now();if(left<=0){exSubmit(true);return}
-      if(el){el.textContent="⏱ "+exFmt(left)+" igjen";el.classList.toggle("low",left<600000)}};
+      if(el){el.textContent="⏱︎ "+exFmt(left)+" igjen";el.classList.toggle("low",left<600000)}};
     q("exSubmit").onclick=e=>exConfirm(e.currentTarget,"Trykk igjen for å levere",()=>exSubmit(false));
     q("exQuit").onclick=e=>exConfirm(e.currentTarget,"Trykk igjen: svarene slettes",exQuit);
     exWordsUpd(c);exTick=setInterval(tick,1000);tick();return}
@@ -3748,11 +3747,11 @@ draw();})();
   function main(focus){
     B.innerHTML=views.map(v=>`<button type="button" class="nvi" data-v="${v}"${v===now()?' aria-current="page"':""}><span>${NAV_NAMES[v]}</span>${v==="caser"||v==="kort"?arrow:""}</button>`).join("");
     B.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>b.dataset.v==="caser"?cases():b.dataset.v==="kort"?decks():go(b.dataset.v));
-    D.scrollTop=0;(focus&&B.querySelector(`[data-v="${focus}"]`)||$("navClose")).focus()}
+    D.dataset.page="main";D.scrollTop=0;(focus&&B.querySelector(`[data-v="${focus}"]`)||$("navClose")).focus()}
   function sub(title,back,rows,pick){
     B.innerHTML=`<button type="button" class="nvback">${arrow}<span>Meny</span></button><h2 class="nvh">${title}</h2>`+rows;
     B.querySelector(".nvback").onclick=()=>main(back);B.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>pick(b.dataset.k));
-    D.scrollTop=0;B.querySelector(".nvback").focus()}
+    D.dataset.page=back;D.scrollTop=0;B.querySelector(".nvback").focus()}
   const row=(k,t,n,on,ic)=>`<button type="button" class="nvs" data-k="${E(k)}"${on?' aria-current="true"':""}>${ic?`<span class="lic">${ic}</span>`:""}<span>${E(t)}</span>${n!=null?`<em>${n}</em>`:""}</button>`;
   function cases(){const g=c=>c.sgroup||c.group,gs=[...new Set(CASES.map(g))];
     sub("Caser","caser",gs.map(x=>`<h3 class="nvg">${E(x)}</h3>`+CASES.filter(c=>g(c)===x).map(c=>row(c.id,c.label||c.name,null,now()==="caser"&&c.id===current,caseIcon(c))).join("")).join(""),id=>{current=id;S.set("syg-case",id);renderList();renderCase();go("caser")})}
@@ -3765,6 +3764,43 @@ draw();})();
   $("navBack").onclick=$("brand").onclick=()=>{if(D.open)D.close();show("guide");window.scrollTo(0,0)};
   matchMedia("(min-width:861px)").addEventListener("change",e=>{if(e.matches&&D.open)D.close()});
   $("vtitle").textContent=NAV_NAMES[now()]||"";
+
+  // ---- Tilbakeknappen i nettleseren ----
+  // Hver side, hvert case og hver kortkategori får en egen plass i historikken, og adressen følger med (#caser/olav).
+  // Åpen meny er også et steg, så «tilbake» lukker menyen. state = {i: nummer, k: sted, m: menydybde, p: menyside, y: rulleposisjon}
+  const H=window.history;try{H.scrollRestoration="manual"}catch(e){}
+  const key=()=>{const v=now()||"guide";return v+(v==="caser"?"/"+current:v==="kort"?(deck==="Alle"?"":"/"+deck):v==="utd"?(uMode==="SC"?"/diagnose":""):"")};
+  const url=k=>"#"+k.split("/").map(encodeURIComponent).join("/");
+  const put=(st,add)=>{try{H[add?"pushState":"replaceState"](st,"",url(st.k))}catch(e){}};
+  let wait=false,lastI=0,y0=0;
+  const step=n=>{wait=true;H.go(n)};
+  function apply(k){
+    const a=k.split("/"),v=a[0],x=a.slice(1).join("/");if(!views.includes(v))return false;
+    if(v==="caser"&&x&&x!==current&&CASES.some(c=>c.id===x)){current=x;S.set("syg-case",x);renderList();renderCase()}
+    if(v==="kort"){const d=x||"Alle";if(d!==deck&&(d==="Alle"||d===MINE||d===PICK||CARDS.some(c=>c[0]===d))){deck=d;onlyAgain=onlyKnown=false;buildOrder(false);renderDecks()}}
+    if(v==="utd"){const m=x==="diagnose"?"SC":"T";if(m!==uMode)document.querySelector(`[data-umode="${m}"]`).click()}
+    show(v);return true}
+  function sync(){
+    if(wait)return;const st=H.state,k=key();if(!st||st.i==null){put({i:lastI,k,m:0,y:0});return}
+    if(D.open){const p=D.dataset.page,d=p==="main"?1:2;
+      if(d>st.m){if(!st.m)put({...st,y:y0});lastI=st.i+1;put({i:lastI,k:st.k,m:d,p},true)}else if(d<st.m)step(d-st.m);return}
+    if(st.m){if(k===st.k)step(-st.m);else if(st.m===2){goAfter=k;step(-1)}else put({i:st.i,k,m:0,y:0});return}
+    if(k!==st.k){put({...st,y:y0});lastI=st.i+1;put({i:lastI,k,m:0,y:0},true)}}
+  let goAfter=null;
+  addEventListener("popstate",e=>{
+    const st=e.state,was=wait;wait=false;
+    if(!st||st.i==null){let k="";try{k=decodeURIComponent(location.hash.slice(1))}catch(x){}apply(k);lastI++;put({i:lastI,k:key(),m:0,y:0});return}
+    const back=st.i<lastI;lastI=st.i;
+    if(goAfter){goAfter=null;put({i:st.i,k:key(),m:0,y:0});return}
+    if(st.m){if(D.open){if(D.dataset.page!==st.p)st.p==="caser"?cases():st.p==="kort"?decks():main(D.dataset.page)}else step(back?-1:1);return}
+    if(D.open)D.close();
+    if(st.k!==key()){apply(st.k);window.scrollTo(0,st.y||0);requestAnimationFrame(()=>window.scrollTo(0,st.y||0))}});
+  const before=()=>{if(!D.open)y0=window.scrollY},after=()=>setTimeout(sync,0);
+  for(const t of ["pointerdown","click","change","keydown"])document.addEventListener(t,before,true);
+  for(const t of ["click","change","keydown"])document.addEventListener(t,after);
+  D.addEventListener("close",after);
+  {let k="";try{k=decodeURIComponent(location.hash.slice(1))}catch(e){}const st=H.state;
+   if(k&&k!==key())apply(k);lastI=st&&st.i!=null?st.i:0;put({i:lastI,k:key(),m:0,y:0})}
 })();
 </script>
 <style id="palett">
@@ -3897,7 +3933,7 @@ h1,h2,h3,.gt,.face .front-q,.ucard h3,.ucard .q,.ucard .uq,.qz-q{font-weight:500
 .seg button[aria-pressed="true"]{background:none;color:var(--purple);border:0;box-shadow:inset 0 -1px 0 var(--purple);font-weight:500}
 /* Flater: ingen bokser, bare hårlinjer */
 .gsec{border:0;border-bottom:1px solid var(--line)}.gsec+.gsec{margin-top:0}
-.gsec summary{padding-left:0;padding-right:4px}.gsec summary:hover{background:none;color:var(--purple)}.gbody{padding-left:0!important;padding-right:0!important}
+.gsec summary{padding-left:0!important;padding-right:56px!important}.gsec summary::after{right:4px!important}.gsec .gt,.gsec .gs{overflow-wrap:break-word}.gsec summary:hover{background:none;color:var(--purple)}.gbody{padding-left:0!important;padding-right:0!important}
 .journal{border:0}.jhead{border-bottom:1px solid var(--line);padding-left:0;padding-right:0}
 .journal .story{padding-left:0;padding-right:0}.journal .terms{padding-left:0;padding-right:0;border-color:var(--line)}
 
@@ -3909,6 +3945,32 @@ h1,h2,h3,.gt,.face .front-q,.ucard h3,.ucard .q,.ucard .uq,.qz-q{font-weight:500
 .check,.cnote{border-left:1px solid var(--purple)}
 .bar,.qz-bar{height:2px!important;border:0;background:var(--line)}
 @media (max-width:860px){.u-filter:not(.picking) .ufrow{display:none}.u-filter .ufrow2{margin-left:0;padding-left:0}}
+/* Luft */
+.fc-top,.fc-top .minerow,.uacts,.ufrow2,.u-filter,.qz-top,.extimes{gap:10px!important}
+.extimes{margin:18px 0!important}.exbar p{margin:14px 0}
+.extimes .chip{background:#fff;color:var(--ink);border:1px solid var(--ctl);padding:8px 14px;font-size:14px}
+.exbar .extimes .chip[aria-pressed="true"]{background:#fff!important;color:var(--purple)!important;border-color:var(--purple)!important;font-weight:500}
+.uacts .uadd{min-height:35px}
+.task{padding-top:36px!important;padding-bottom:36px!important}.tasks{gap:0!important}
+.tmeta{margin-bottom:12px}.task .q{margin-bottom:20px}.ansed .rtbar{margin-bottom:12px}.ansrte{padding:14px 16px}
+.task .row{margin-top:18px;gap:12px;row-gap:12px}.answer{margin-top:28px;padding-top:24px}.answer h4{margin-bottom:14px}.answer .model p{margin-bottom:16px}.answer .check{margin-top:28px}
+.qz-opts{gap:12px}.qz-q{margin-bottom:20px}
+@media (max-width:860px){
+ .fc-top{row-gap:14px!important}.fc-top .minerow{padding-bottom:14px!important}.fc-top .chip,.uacts button,.u-filter .ufrow2 button,.qz-top .chip{padding:8px 13px!important;font-size:14px!important}
+ .uacts{margin:8px 0 6px!important}.u-filter .usel,.fcsel,.casesel{margin-top:4px}
+ .seg{margin-bottom:14px}.fc-progress,.u-prog,.qz-meta{margin-top:18px}
+ .fc-actions,.u-nav{gap:14px 12px!important;margin-top:20px!important}
+ header.top{margin-bottom:28px}header.top>div{flex-wrap:wrap;row-gap:4px}
+ .jhead{row-gap:10px!important;padding-bottom:28px}.jhead .exbtn{margin-top:10px}
+ .gsec summary{padding-top:24px;padding-bottom:24px}.gsec .gt{line-height:1.35}.gsec summary{gap:6px}
+ .npv{padding-left:0!important;padding-right:0!important}
+}
+@media (max-width:600px){
+ .kmd,.kmd tbody,.kmd tr,.kmd td{display:block}.kmd tr:first-child{display:none}.kmd{min-width:0!important;width:100%}
+ .kmd tr{padding:16px 0;border-bottom:1px solid var(--line)}.kmd td{border:0!important;padding:0 0 8px!important}
+ .kmd td:nth-child(1){display:inline;font-size:17px;padding-right:10px!important}.kmd td:nth-child(2){display:inline;color:var(--muted)}
+ .kmd td:nth-child(3){padding-top:8px!important}.kmd td:nth-child(4){color:var(--muted)}.kmd td:nth-child(4)::before{content:"Typisk: "}
+}
 /* Fagbegreper: stille, uten fyll */
 .terms .chip{background:none;color:var(--purple);border:1px solid #D9CCF2}
 .cicon{flex:none;width:32px;height:32px;color:var(--purple)}.cicon svg,.lic svg{display:block;width:100%;height:100%}
