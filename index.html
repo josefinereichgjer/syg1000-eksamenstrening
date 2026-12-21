@@ -3776,7 +3776,6 @@ draw();})();
     sub("Caser","caser",gs.map(x=>`<h3 class="nvg">${E(x)}</h3>`+CASES.filter(c=>g(c)===x).map(c=>row(c.id,c.label||c.name,null,now()==="caser"&&c.id===current)).join("")).join(""),id=>{current=id;S.set("syg-case",id);renderList();renderCase();go("caser")})}
   function decks(){const os=[...document.querySelectorAll(".fcsel select option")];
     sub("Flashcards","kort",os.map(o=>{const m=o.textContent.match(/^(.*) \((\d+)\)$/);return row(o.value,m?m[1]:o.textContent,m?m[2]:null,now()==="kort"&&deck===o.value)}).join(""),k=>{deck=k;onlyAgain=false;onlyKnown=false;buildOrder(false);renderDecks();go("kort")})}
-    sub("Flashcards","kort",row("Alle","Alle kategorier",CARDS.length,now()==="kort"&&deck==="Alle")+cs.map(c=>row(c,c,CARDS.filter(x=>x[0]===c).length,now()==="kort"&&deck===c)).join(""),k=>{deck=k;onlyAgain=false;onlyKnown=false;buildOrder(false);renderDecks();go("kort")})}
   $("navOpen").onclick=()=>{$("navAcct").textContent=$("acctBtn").textContent;$("navAcct").hidden=$("acctBtn").hidden;D.showModal();document.documentElement.style.overflow="hidden";main()};
   D.addEventListener("close",()=>{document.documentElement.style.overflow="";$("navOpen").focus({preventScroll:true})});
   $("navClose").onclick=()=>D.close();
