@@ -3150,7 +3150,8 @@ function renderPT(){
   if(uMode==="EQ"){const key="syg-eq-"+it.id,txt=S.get(key,""),sh=ptShow[it.id],tk=new Set(ptP.eq[it.id]||[]);
     body=`<div class="pt-tag">${ptE(it.v)} · ${it.w} %</div><p class="pt-case">${ptE(it.sc)}</p><p class="pt-q">${ptE(it.q)}</p><textarea class="pt-txt" id="eqTxt" rows="8" aria-label="Ditt svar" placeholder="Skriv svaret ditt her, i hele setninger og med fagbegreper …">${ptE(txt)}</textarea><p class="pt-meta" id="eqWords">${txt.trim()?txt.trim().split(/\s+/).length:0} ord · lagres automatisk</p>
     ${sh?`<div class="pt-check"><div class="pt-tag">Sjekk svaret ditt</div>${it.k.map((t,k)=>`<label class="pt-ck"><input type="checkbox" data-eqk="${k}"${tk.has(k)?" checked":""}><span>${ptE(t)}</span></label>`).join("")}<p class="pt-meta"><b id="eqScore">${tk.size}</b> av ${it.k.length} punkter</p><p class="pt-why"><b>Tips:</b> ${ptE(it.tips)}</p></div>`:`<div class="row pt-row"><button type="button" class="btn primary" id="eqShow">Vis sjekkliste</button></div>`}`}
-  el.innerHTML=`${head}<p class="pt-intro">${intro}</p>${filt}<div class="pt-card">${body}</div><div class="pt-nav"><button type="button" class="btn" id="ptPrev">← Forrige</button><span class="pt-meta">${i+1} / ${n}</span><button type="button" class="btn" id="ptNext">Neste →</button></div><div class="pt-nav2"><button type="button" class="btn" id="ptShuf">Bland</button>${uMode==="MC"||uMode==="FF"?`<button type="button" class="btn" id="ptReset">Prøv igjen</button>`:""}</div>`;
+  const nk=uMode+":"+it.id,anim=el.dataset.last!==nk;el.dataset.last=nk;
+  el.innerHTML=`${head}<p class="pt-intro">${intro}</p>${filt}<div class="pt-card${anim?" pt-in":""}">${body}</div><div class="pt-nav"><button type="button" class="btn" id="ptPrev">← Forrige</button><span class="pt-meta">${i+1} / ${n}</span><button type="button" class="btn" id="ptNext">Neste →</button></div><div class="pt-nav2"><button type="button" class="btn" id="ptShuf">Bland</button>${uMode==="MC"||uMode==="FF"?`<button type="button" class="btn" id="ptReset">Prøv igjen</button>`:""}</div>`;
   const $=id=>document.getElementById(id),go=d=>{ptIdx[uMode]+=d;renderPT();el.scrollIntoView({block:"start"})};
   $("ptPrev").onclick=()=>go(-1);$("ptNext").onclick=()=>go(1);
   $("ptShuf").onclick=()=>{const k=uMode+ptNeed,a=L.map((_,j)=>j);for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}ptOrd[k]=a.map(j=>ptOrd[k][j]);ptIdx[uMode]=0;renderPT()};
@@ -3912,6 +3913,7 @@ draw();})();
     const arrow='<svg class="hm-arr" viewBox="0 0 10 18" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 9 9l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     H.innerHTML=`<div class="hm-hero"><p class="hm-kick">Grunnleggende sykepleie</p><h1 class="hm-h">Eksamenstrening</h1></div>
       <div class="hm-cols">${rows.map(([g,r])=>`<section class="hm-grp"><h2 class="hm-g">${g}</h2>${r.map(([k,t,d,go])=>`<button type="button" class="hm-row" data-go="${go}"><span class="hm-ic">${ic(I[k])}</span><span class="hm-tx"><span class="hm-t">${t}</span><span class="hm-d">${d}</span></span>${arrow}</button>`).join("")}</section>`).join("")}</div>`;
+    H.querySelectorAll(".hm-row").forEach((r,i)=>r.style.setProperty("--i",i));
     H.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const g=b.dataset.go;
       if(g.startsWith("utd:")){show("utd");const m=g.slice(4);const t=document.querySelector(`[data-umode="${m}"]`);t&&t.click()}
       else if(g.startsWith("case:")){current=g.slice(5);S.set("syg-case",current);renderList();renderCase();show("caser")}
@@ -4167,6 +4169,32 @@ body.on-hjem header.top{display:none}
 .u-filter [data-uf],.u-layout .u-filter [data-uf]{border:0!important;box-shadow:none!important;background:none!important}
 .u-filter [data-uf][aria-pressed="true"],.u-layout .u-filter [data-uf][aria-pressed="true"]{background:#F4F4F5!important;color:var(--purple)!important;font-weight:500}
 .u-filter [data-uf]:hover{background:#F7F7F8!important}
+/* Bunntekst nederst */
+.wrap{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;box-sizing:border-box}
+.wrap>section{padding-bottom:140px}
+.foot{margin-top:auto!important;padding-top:20px!important;font-size:12.5px!important;line-height:1.6;border-top:1px solid #EFEFEF!important}
+/* Bevegelse */
+@keyframes upIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+ .wrap>section:not([hidden]){animation:upIn .4s cubic-bezier(.2,.7,.2,1) both}
+ .hm-hero>*{animation:upIn .6s cubic-bezier(.2,.7,.2,1) both}.hm-hero>*:nth-child(2){animation-delay:.06s}
+ .hm-g{animation:fadeIn .5s ease both;animation-delay:.12s}
+ .hm-row{animation:upIn .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 45ms + 140ms)}
+ .hm-ic,.hm-arr{transition:transform .25s cubic-bezier(.2,.7,.2,1),color .2s}
+ .hm-row:hover .hm-ic{transform:scale(1.12)}.hm-row:hover .hm-arr{transform:translateX(4px)}
+ .hm-t{transition:color .2s}
+ .pt-in{animation:upIn .35s cubic-bezier(.2,.7,.2,1) both}
+ .qz-fb,.pt-why,.pt-better,.pt-check{animation:upIn .3s ease both}
+ .qz-opt,.btn,.chip,.seg button,.tabs button,.pt-sel,.nvi,.nvs,.caselist button,.u-filter button{transition:background-color .18s,border-color .18s,color .18s,box-shadow .18s,transform .12s}
+ .qz-opt:not([disabled]):hover{transform:translateX(3px)}
+ .btn:active,.qz-opt:active,.hm-row:active{transform:scale(.985)}
+ .seg button svg{transition:transform .25s cubic-bezier(.2,.7,.2,1)}.seg button:hover svg,.seg button[aria-pressed="true"] svg{transform:translateY(-2px)}
+ .nvi{transition:color .18s,padding .25s}.nvi:hover{padding-left:6px}
+ #navDlg[open] #navBody>*{animation:upIn .35s cubic-bezier(.2,.7,.2,1) both}
+ #navDlg[open] #navBody>*:nth-child(2){animation-delay:.03s}#navDlg[open] #navBody>*:nth-child(3){animation-delay:.06s}#navDlg[open] #navBody>*:nth-child(4){animation-delay:.09s}#navDlg[open] #navBody>*:nth-child(5){animation-delay:.12s}#navDlg[open] #navBody>*:nth-child(6){animation-delay:.15s}
+ .answer:not([hidden]){animation:upIn .3s ease both}
+}
 /* Øving */
 #v-utd .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:0;width:100%;max-width:560px}#v-utd .seg button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px 12px;font-size:13px;line-height:1.2;white-space:nowrap;min-width:0}#v-utd .seg button svg{display:block;width:24px;height:24px}#v-utd .seg button span{overflow:hidden;text-overflow:ellipsis;max-width:100%}@media (min-width:700px){#v-utd .seg button{font-size:14px}}@media (max-width:380px){#v-utd .seg button{font-size:11.5px;letter-spacing:-.01em}}
 .pt-nav .pt-meta{white-space:nowrap;margin:0}
