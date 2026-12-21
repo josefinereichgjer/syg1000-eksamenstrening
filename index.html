@@ -549,6 +549,7 @@ ul.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;
     <div class="sresults" id="searchResults" role="listbox" hidden></div>
   </div>
   <nav class="tabs" role="tablist">
+      <button role="tab" id="t-hjem" aria-selected="false" data-view="hjem" hidden>Forside</button>
       <button role="tab" id="t-guide" aria-selected="false" data-view="guide">Oversikt</button>
       <button role="tab" id="t-kort" aria-selected="true" data-view="kort">Flashcards</button>
       <button role="tab" id="t-utd" aria-selected="false" data-view="utd">Utdypende<span class="tlong"> kort</span></button>
@@ -596,6 +597,8 @@ ul.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;
     <div class="qz-top" id="qztop"></div>
     <div class="qz-stage" id="qzstage"></div>
   </section>
+
+  <section id="v-hjem" hidden></section>
 
   <section id="v-guide" hidden>
     <div class="gtop"><button class="btn" id="gToggle" type="button">Åpne alle</button></div>
@@ -2453,9 +2456,9 @@ async function initCloud(){
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 // Tabs
-const views=["guide","kort","utd","caser","quiz"];
-const NAV_NAMES={guide:"Oversikt",kort:"Flashcards",utd:"Utdypende kort",caser:"Caser",quiz:"Quiz"};
-function show(v){views.forEach(x=>{document.getElementById("v-"+x).hidden=x!==v;document.getElementById("t-"+x).setAttribute("aria-selected",x===v)});S.set("syg-view",v);{const h=document.getElementById("vtitle");if(h)h.textContent=NAV_NAMES[v]}if(v==="kort"&&typeof renderCard==="function")renderCard();if(v==="quiz"&&typeof renderQuiz==="function")renderQuiz()}
+const views=["hjem","guide","kort","utd","caser","quiz"];
+const NAV_NAMES={hjem:"Forside",guide:"Oversikt",kort:"Flashcards",utd:"Utdypende kort",caser:"Caser",quiz:"Quiz"};
+function show(v){views.forEach(x=>{document.getElementById("v-"+x).hidden=x!==v;document.getElementById("t-"+x).setAttribute("aria-selected",x===v)});S.set("syg-view",v);{const h=document.getElementById("vtitle");if(h)h.textContent=v==="hjem"?"":NAV_NAMES[v];document.body.classList.toggle("on-hjem",v==="hjem")}if(v==="kort"&&typeof renderCard==="function")renderCard();if(v==="quiz"&&typeof renderQuiz==="function")renderQuiz()}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.view));
 
 // Cases
@@ -3160,7 +3163,7 @@ renderUFilter();renderUCard();
 buildOrder(false);renderDecks();renderCard();
 (function(){ // husk hvor du var ved refresh
  const P=S.get("syg-pos",null)||{};
- let sv=location.hash.replace("#","");if(!views.includes(sv))sv=S.get("syg-view","guide");if(!views.includes(sv))sv="guide";
+ let sv=location.hash.replace("#","");if(!location.hash||sv==="hjem")sv="hjem";else if(!views.includes(sv))sv=S.get("syg-view","hjem");if(!views.includes(sv))sv="hjem";
  if(P.deck&&(P.deck==="Alle"||CARDS.some(c=>c[0]===P.deck))){deck=P.deck;onlyAgain=!!P.oa;onlyKnown=!!P.ok;onlyStar=!!P.os&&false;buildOrder(false);
    if(P.cid){const i=order.findIndex(c=>cid(c)===P.cid);if(i>=0)pos=i}renderDecks();renderCard()}
  if(Number.isInteger(P.u)&&P.u>0){uIdx=P.u;renderUCard()}
@@ -3870,10 +3873,47 @@ draw();})();
   D.addEventListener("close",()=>{document.documentElement.style.overflow="";$("navOpen").focus({preventScroll:true})});
   $("navClose").onclick=()=>D.close();
   $("navAcct").onclick=()=>{D.close();$("acctBtn").click()};
-  $("navBack").onclick=$("brand").onclick=()=>{if(D.open)D.close();show("guide");window.scrollTo(0,0)};
+  $("navBack").onclick=$("brand").onclick=()=>{if(D.open)D.close();show("hjem");window.scrollTo(0,0)};
   matchMedia("(min-width:861px)").addEventListener("change",e=>{if(e.matches&&D.open)D.close()});
   $("vtitle").textContent=NAV_NAMES[now()]||"";
 
+  // ---- Forside ----
+  (function(){
+    const H=$("v-hjem");if(!H)return;
+    const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const I={
+      mc:'<path d="M8 4.5H6v16h12v-16h-2M9 3h6v3H9z"/><circle cx="12" cy="11" r="2"/><path d="M8.5 17c.5-2 1.8-3 3.5-3s3 1 3.5 3"/>',
+      ff:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M8.5 8.5l4 4M12.5 8.5l-4 4"/>',
+      eq:'<path d="M6 3.5h9l3 3v14H6zM15 3.5v3h3M9 11h6M9 14.5h6M9 18h3"/>',
+      cs:'<path d="M12 6.5C10 5 7 4.8 4 5v13.5c3-.2 6 0 8 1.5 2-1.5 5-1.7 8-1.5V5c-3-.2-6 0-8 1.5ZM12 6.5V20"/>',
+      ex:'<path d="M10 14V5.5a2 2 0 0 1 4 0V14a4 4 0 1 1-4 0ZM12 9v8M17 6h2.5M17 9.5h2.5"/>',
+      fc:'<path d="M7 7.5h12v12H7z"/><path d="M5 16.5V5h11.5"/>',
+      qz:'<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.3 2.2c-.7.3-1 .8-1 1.5v.6M12 16.8v.2"/>',
+      ov:'<path d="M5 5.5h14M5 10h14M5 14.5h9M5 19h6"/>'};
+    const cnt=(x,n)=>typeof x!=="undefined"&&x&&x.length?x.length+" "+n:"";
+    const hen=CASES.find(c=>c.id==="eksamen-2026-nov");
+    const rows=[
+      ["Øv",[
+        ["mc","Mini-caser",(PT.MC.length)+" korte pasienthistorier med raske spørsmål","utd:MC"],
+        ["ff","Finn feilen","Bli sensor og finn det som trekker ned","utd:FF"],
+        ["eq","Eksamensspørsmål","Spørsmålene som går igjen, med sjekkliste","utd:EQ"]]],
+      ["Caser",[
+        ...(hen?[["ex","Ordinær eksamen 2026","Henny Karlsen, med løsningsforslag og flervalg","case:eksamen-2026-nov"]]:[]),
+        ["cs","Alle caser",CASES.length+" caser og eksamener i eksamensformat","caser"]]],
+      ["Repeter",[
+        ["fc","Flashcards",cnt(typeof CARDS!=="undefined"?CARDS:null,"kort med fagbegreper")||"Kort med fagbegreper","kort"],
+        ["qz","Quiz","Flervalgsspørsmål med fasit, blandet fra hele pensum","quiz"],
+        ["ov","Oversikt","Kommandoord, sykepleieprosessen og tall du bør kunne","guide"]]]];
+    const arrow='<svg class="hm-arr" viewBox="0 0 10 18" width="8" height="14" aria-hidden="true"><path d="M1.5 1.5 9 9l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    H.innerHTML=`<div class="hm-hero"><p class="hm-kick">Grunnleggende sykepleie</p><h1 class="hm-h">Eksamenstrening</h1><p class="hm-lead">Øv på korte caser, finn feilene sensor trekker for, og skriv svar på typiske eksamensspørsmål.</p>
+      <button type="button" class="btn primary hm-start" data-go="utd:MC">Start med mini-caser</button></div>
+      ${rows.map(([g,r])=>`<section class="hm-grp"><h2 class="hm-g">${g}</h2>${r.map(([k,t,d,go])=>`<button type="button" class="hm-row" data-go="${go}"><span class="hm-ic">${ic(I[k])}</span><span class="hm-tx"><span class="hm-t">${t}</span><span class="hm-d">${d}</span></span>${arrow}</button>`).join("")}</section>`).join("")}`;
+    H.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const g=b.dataset.go;
+      if(g.startsWith("utd:")){show("utd");const m=g.slice(4);const t=document.querySelector(`[data-umode="${m}"]`);t&&t.click()}
+      else if(g.startsWith("case:")){current=g.slice(5);S.set("syg-case",current);renderList();renderCase();show("caser")}
+      else show(g);
+      window.scrollTo(0,0)});
+  })();
   // ---- Tilbakeknappen i nettleseren ----
   // Hver side, hvert case og hver kortkategori får en egen plass i historikken, og adressen følger med (#caser/olav).
   // Åpen meny er også et steg, så «tilbake» lukker menyen. state = {i: nummer, k: sted, m: menydybde, p: menyside, y: rulleposisjon}
@@ -4081,6 +4121,21 @@ h1,h2,h3,.gt,.face .front-q,.ucard h3,.ucard .q,.ucard .uq,.qz-q{font-weight:500
  .kmd td:nth-child(3){padding-top:8px!important}.kmd td:nth-child(4){color:var(--muted)}.kmd td:nth-child(4)::before{content:"Typisk: "}
 }
 #sync{display:none!important}.pt-stat{display:none!important}
+/* Forside */
+body.on-hjem header.top{display:none}
+#v-hjem{max-width:640px}
+.hm-hero{padding:28px 0 36px;border-bottom:1px solid var(--line)}
+.hm-kick{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);margin:0 0 10px}
+.hm-h{font-size:40px;line-height:1.1;font-weight:400!important;letter-spacing:-.02em!important;margin:0 0 16px}
+.hm-lead{font-size:18px;line-height:1.55;color:var(--muted);margin:0 0 26px;max-width:34em}
+.hm-start{padding:14px 22px;font-size:16px}
+.hm-grp{margin-top:34px}.hm-g{font-family:var(--f-body);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400!important;margin:0 0 4px}
+.hm-row{display:flex;align-items:center;gap:16px;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:18px 2px;cursor:pointer}
+.hm-row:hover .hm-t{color:var(--purple)}.hm-row:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.hm-ic{flex:none;width:28px;height:28px;color:var(--purple)}.hm-ic svg{display:block;width:100%;height:100%}
+.hm-tx{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.hm-t{font-size:19px}.hm-d{font-size:14.5px;color:var(--muted);line-height:1.4}
+.hm-arr{flex:none;color:var(--ink)}
+@media (min-width:861px){.hm-h{font-size:52px}}
 /* Øving */
 #v-utd .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:0;width:100%;max-width:560px}#v-utd .seg button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px 12px;font-size:13px;line-height:1.2;white-space:nowrap;min-width:0}#v-utd .seg button svg{display:block;width:24px;height:24px}#v-utd .seg button span{overflow:hidden;text-overflow:ellipsis;max-width:100%}@media (min-width:700px){#v-utd .seg button{font-size:14px}}@media (max-width:380px){#v-utd .seg button{font-size:11.5px;letter-spacing:-.01em}}
 .pt-nav .pt-meta{white-space:nowrap;margin:0}
