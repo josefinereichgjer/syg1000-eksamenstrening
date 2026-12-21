@@ -3134,7 +3134,7 @@ function renderPT(){
   const mcOk=Object.values(ptP.mc).filter(v=>v===1).length,ffN=Object.keys(ptP.ff).length,eqN=Object.keys(ptP.eq).length,st=ptStreak();
   const head=`<div class="pt-stat"><span><b>${st}</b> ${st===1?"dag":"dager"} på rad</span><span>Mini-caser <b>${mcOk}</b>/${PT.MC.length}</span><span>Finn feilen <b>${ffN}</b>/${PT.FF.length}</span><span>Eksamen <b>${eqN}</b>/${PT.EQ.length}</span></div>`;
   const intro={MC:"Les kort om pasienten og velg det beste svaret. Du får forklaringen med en gang.",FF:"Her er et svakt eksamenssvar. Finn det sensor ville trukket for.",EQ:"Spørsmål som går igjen på eksamen. Skriv svaret, og rett deg selv med sjekklisten."}[uMode];
-  let filt="";if(uMode==="MC"){const ks=[...new Set(PT.MC.map(m=>m.n))];filt=`<div class="pt-filt" role="group" aria-label="Velg tema"><button type="button" data-pn="all" aria-pressed="${ptNeed==="all"}">Alle</button>${ks.map(k=>`<button type="button" data-pn="${k}" aria-pressed="${ptNeed===k}">${PTN[k]}</button>`).join("")}</div>`}
+  let filt="";if(uMode==="MC"){const ks=[...new Set(PT.MC.map(m=>m.n))];filt=`<label class="pt-sel"><span class="pt-sel-l">Tema</span><select id="ptNeedSel"><option value="all"${ptNeed==="all"?" selected":""}>Alle temaer (${PT.MC.length})</option>${ks.map(k=>`<option value="${k}"${ptNeed===k?" selected":""}>${PTN[k]} (${PT.MC.filter(m=>m.n===k).length})</option>`).join("")}</select><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></label>`}
   let body="";
   if(uMode==="MC"){const p=ptPick[it.id],done=p!=null,ok=p===0;
     body=`<div class="pt-tag">${PTN[it.n]}</div><p class="pt-case">${ptE(it.c)}</p><p class="pt-q">${ptE(it.q)}</p><div class="qz-opts">${ptOpts(it).map(([t,k])=>{const cls=!done?"":k===0?" ok":k===p?" bad":"";return `<button type="button" class="qz-opt${cls}" data-mco="${k}"${done?" disabled":""} aria-pressed="${k===p}"><span class="bx">${done&&k===0?"✓":done&&k===p?"✗":""}</span><span>${ptE(t)}</span></button>`}).join("")}</div>${done?`<div class="qz-fb ${ok?"ok":"bad"}" role="status">${ok?"Riktig!":"Ikke helt."}</div><p class="pt-why"><b>Hvorfor:</b> ${ptE(it.w)}</p>`:""}`}
@@ -3150,7 +3150,7 @@ function renderPT(){
   $("ptPrev").onclick=()=>go(-1);$("ptNext").onclick=()=>go(1);
   $("ptShuf").onclick=()=>{const k=uMode+ptNeed,a=L.map((_,j)=>j);for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}ptOrd[k]=a.map(j=>ptOrd[k][j]);ptIdx[uMode]=0;renderPT()};
   if($("ptReset"))$("ptReset").onclick=()=>{if(uMode==="MC")delete ptPick[it.id];else{delete ptSel[it.id];delete ptChecked[it.id]}renderPT()};
-  el.querySelectorAll("[data-pn]").forEach(b=>b.onclick=()=>{ptNeed=b.dataset.pn;ptIdx.MC=0;renderPT()});
+  if($("ptNeedSel"))$("ptNeedSel").onchange=e=>{ptNeed=e.target.value;ptIdx.MC=0;renderPT();$("ptNeedSel").focus({preventScroll:true})};
   el.querySelectorAll("[data-mco]").forEach(b=>b.onclick=()=>{const k=+b.dataset.mco;ptPick[it.id]=k;ptP.mc[it.id]=k===0?1:0;ptSave();renderPT();const w=el.querySelector(".qz-fb");w&&w.focus&&w.setAttribute("tabindex","-1");w&&w.focus({preventScroll:true})});
   el.querySelectorAll("[data-ffo]").forEach(b=>b.onclick=()=>{const s2=ptSel[it.id]||(ptSel[it.id]=new Set()),k=+b.dataset.ffo;s2.has(k)?s2.delete(k):s2.add(k);renderPT();const f=el.querySelector(`[data-ffo="${k}"]`);f&&f.focus({preventScroll:true})});
   if($("ffCheck"))$("ffCheck").onclick=()=>{ptChecked[it.id]=1;const sel=ptSel[it.id],real=it.f.filter(x=>x[1]).length;ptP.ff[it.id]=it.f.filter((x,k)=>x[1]&&sel.has(k)).length+"/"+real;ptSave();renderPT()};
@@ -4146,6 +4146,11 @@ body.on-hjem header.top{display:none}
 .searchbar .sfield:focus-within{box-shadow:0 0 0 2px var(--purple)!important}.searchbar kbd{display:none!important}
 #ptrain.pt{margin-left:auto;margin-right:auto}.pt-intro{text-align:center}.pt-filt{justify-content:flex-start}
 @media (min-width:861px){.pt-filt{flex-wrap:wrap;justify-content:center;overflow:visible}#v-utd .seg{margin-left:auto;margin-right:auto}}
+.pt-sel{position:relative;display:flex;align-items:center;gap:10px;margin:0 auto 18px;max-width:340px;background:#F4F4F5;padding:0 14px;cursor:pointer}
+.pt-sel-l{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);flex:none}
+.pt-sel select{flex:1;appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);padding:12px 22px 12px 0;cursor:pointer;min-width:0}
+.pt-sel select:focus{outline:none}.pt-sel:focus-within{box-shadow:0 0 0 2px var(--purple)}
+.pt-sel svg{position:absolute;right:14px;pointer-events:none;color:var(--ink)}
 /* Øving */
 #v-utd .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:0;width:100%;max-width:560px}#v-utd .seg button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px 12px;font-size:13px;line-height:1.2;white-space:nowrap;min-width:0}#v-utd .seg button svg{display:block;width:24px;height:24px}#v-utd .seg button span{overflow:hidden;text-overflow:ellipsis;max-width:100%}@media (min-width:700px){#v-utd .seg button{font-size:14px}}@media (max-width:380px){#v-utd .seg button{font-size:11.5px;letter-spacing:-.01em}}
 .pt-nav .pt-meta{white-space:nowrap;margin:0}
