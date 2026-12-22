@@ -2499,7 +2499,7 @@ function mcBody(c,t,i,X){
   return `<div class="qz-opts" role="group" aria-label="Svaralternativer">${t.mc.o.map((o,k)=>{
     const cls=!show?"":k===t.mc.c?(p<0?" miss":" ok"):k===p?" bad":"",mark=!show?(k===p?"✓":""):k===t.mc.c?"✓":k===p?"✗":"";
     return `<button type="button" class="qz-opt${cls}" data-mc="${k}" aria-pressed="${k===p}"${show||(X&&X.stage!=="run")?" disabled":""}><span class="bx">${mark}</span><span>${esc(o)}</span></button>`}).join("")}</div>${
-    show?`<div class="qz-fb ${ok?"ok":"bad"}" role="status">${ok?"Riktig!":p<0?"Ikke besvart.":"Feil."}${ok?"":" Riktig svar: "+esc(t.mc.o[t.mc.c])}</div>${X?"":`<div class="row"><button class="btn" type="button" data-mcreset>Prøv igjen</button></div>`}`:""}`}
+    show?`<div class="qz-fb ${ok?"ok":"bad"}" role="status">${ok?"Riktig!":p<0?"Ikke besvart.":"Feil."}</div>${X?"":`<div class="row"><button class="btn" type="button" data-mcreset>Prøv igjen</button></div>`}`:""}`}
 function mcWire(c,t,i,X){
   const el=document.getElementById(`mc-${c.id}-${i}`),key=`${X?"syg-exm":"syg-ans"}-${c.id}-${i}`;if(!el)return;
   const set=v=>{S.set(key,v);if(!X)saveTask(c.id,i,300);el.innerHTML=mcBody(c,t,i,X);mcWire(c,t,i,X);const f=el.querySelector(v===""?"[data-mc]":X?`[data-mc="${v}"]`:"[data-mcreset]");f&&f.focus({preventScroll:true})};
