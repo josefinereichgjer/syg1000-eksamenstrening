@@ -4336,31 +4336,35 @@ body.on-hjem header.top{display:none}
  const tip=document.createElement("div");tip.className="prog-tip";tip.hidden=true;
  const DN=["sø","ma","ti","on","to","fr","lø"];
  function draw(){
-  const raw=get("syg-time",{}),a={};for(const d in raw){a[d]={};for(const k in raw[d])a[d][k]=raw[d][k]/60}const cnt=SUM(get("syg-act",{})[day(new Date())]);const goal=+get("syg-tgoal",30),now=new Date(),days=[];
+  const raw=get("syg-time",{}),am={};for(const d in raw){am[d]={};for(const k in raw[d])am[d][k]=raw[d][k]/60}
+  const ac=get("syg-act",{}),mode=get("syg-pmode","min")==="ant"?"ant":"min",isM=mode==="min";
+  const goal=+get("syg-tgoal",30),now=new Date(),days=[];
   for(let i=13;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);days.push(d)}
-  const today=SUM(a[day(now)]),pct=Math.min(100,today/goal*100);
-  let run=0;{const d=new Date(now);if(SUM(a[day(d)])<goal)d.setDate(d.getDate()-1);while(SUM(a[day(d)])>=goal){run++;d.setDate(d.getDate()-1)}}
-  const max=Math.max(goal*1.25,...days.map(d=>SUM(a[day(d)])*1.1));
-  const left=Math.max(0,goal-today);
-  const msg=(today>=goal?"Dagens mål er nådd. Bra jobba!":today>=1?`${fm(left)} igjen til dagens mål`:"Du har ikke øvd i dag ennå")+(cnt?` · ${cnt} ${cnt===1?"oppgave":"oppgaver og kort"} i dag`:"");
-  const cols=days.map((d,i)=>{const x=a[day(d)]||{},tot=SUM(x),isT=i===13;
+  const today=SUM(am[day(now)]),cnt=SUM(ac[day(now)]),pct=Math.min(100,today/goal*100);
+  let run=0;{const d=new Date(now);if(SUM(am[day(d)])<goal)d.setDate(d.getDate()-1);while(SUM(am[day(d)])>=goal){run++;d.setDate(d.getDate()-1)}}
+  const a=isM?am:ac,fv=v=>isM?fm(v):String(Math.round(v));
+  const max=Math.max(isM?goal*1.25:5,...days.map(d=>SUM(a[day(d)])*1.12));
+  const msg=(today>=goal?"Dagens mål er nådd. Bra jobba!":today>=1?`${fm(goal-today)} igjen til dagens mål`:"Du har ikke øvd i dag ennå")+(run>1?` · mål nådd ${run} dager på rad`:"");
+  const cols=days.map((d,i)=>{const xm=am[day(d)]||{},xc=ac[day(d)]||{},x=a[day(d)]||{},tot=SUM(x),isT=i===13;
    const segs=T.map(([k],j)=>x[k]?`<i class="s${j+1}" style="height:${x[k]/max*100}%"></i>`:"").join("");
-   const lab=`${isT?"I dag":DN[d.getDay()]+" "+d.getDate()+"."}: ${fm(tot)} totalt`+(tot?", "+T.map(([k,n])=>`${n} ${fm(x[k]||0)}`).join(", "):"");
-   return `<button type="button" class="pc${isT?" today":""}${tot>=goal?" hit":""}" data-i="${i}" aria-label="${lab}"><span class="pc-plot"><span class="pc-stack">${tot>=1?`<em>${Math.round(tot)}</em>`:""}${segs}</span></span><span class="pc-d">${isT?'<span class="dl">i dag</span><span class="ds">'+DN[d.getDay()]+"</span>":DN[d.getDay()]}</span></button>`}).join("");
-  const rows=days.map(d=>{const x=a[day(d)]||{};return `<tr><th>${day(d)}</th>${T.map(([k])=>`<td>${Math.round(x[k]||0)}</td>`).join("")}<td>${Math.round(SUM(x))}</td></tr>`}).join("");
-  sec.innerHTML=`<div class="prog-head"><div><div class="prog-k" id="progH">Dagens mål</div><p class="prog-num"><b>${Math.round(today)}</b> min av ${fm(goal)} i dag</p></div>
+   const lab=`${isT?"I dag":DN[d.getDay()]+" "+d.getDate()+"."}: ${fm(SUM(xm))} og ${SUM(xc)} oppgaver og kort`;
+   return `<button type="button" class="pc${isT?" today":""}" data-i="${i}" aria-label="${lab}"><span class="pc-plot"><span class="pc-stack">${tot>=1?`<em>${Math.round(tot)}</em>`:""}${segs}</span></span><span class="pc-d">${isT?'<span class="dl">i dag</span><span class="ds">'+DN[d.getDay()]+"</span>":DN[d.getDay()]}</span></button>`}).join("");
+  const rows=days.map(d=>{const xm=am[day(d)]||{},xc=ac[day(d)]||{};return `<tr><th>${day(d)}</th>${T.map(([k])=>`<td>${Math.round(xm[k]||0)} min, ${xc[k]||0}</td>`).join("")}<td>${Math.round(SUM(xm))} min, ${SUM(xc)}</td></tr>`}).join("");
+  sec.innerHTML=`<div class="prog-head"><div class="prog-k" id="progH">Dagens mål</div>
    <label class="pt-sel prog-sel"><span>MÅL</span><select id="goalSel" aria-label="Mål per dag">${[15,30,45,60,90].map(n=>`<option value="${n}"${n===goal?" selected":""}>${fm(n)} per dag</option>`).join("")}</select></label></div>
+   <div class="prog-stats"><p class="prog-num"><b>${Math.round(today)}</b> min <span>av ${fm(goal)} i dag</span></p><p class="prog-num"><b>${cnt}</b> <span>${cnt===1?"oppgave":"oppgaver og kort"} i dag</span></p></div>
    <div class="prog-bar" role="progressbar" aria-label="Dagens mål" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.round(Math.min(today,goal))}" aria-valuetext="${fm(today)} av ${fm(goal)}"><i style="width:${pct}%"></i></div>
-   <p class="prog-msg">${msg}${run>1?` · mål nådd ${run} dager på rad`:""}</p>
-   <div class="prog-k prog-k2">Minutter øvd, siste 14 dager</div>
-   <div class="prog-chart"><div class="pc-goal" style="bottom:calc(26px + (100% - 26px) * ${goal/max})"><span>mål ${goal} min</span></div><div class="pc-cols">${cols}</div></div>
+   <p class="prog-msg">${msg}</p>
+   <div class="prog-row2"><div class="prog-k">Siste 14 dager</div><div class="prog-tog" role="group" aria-label="Vis i diagrammet"><button type="button" data-pm="min" aria-pressed="${isM}">Minutter</button><button type="button" data-pm="ant" aria-pressed="${!isM}">Antall</button></div></div>
+   <div class="prog-chart">${isM?`<div class="pc-goal" style="bottom:calc(26px + (100% - 26px) * ${goal/max})"><span>mål ${goal} min</span></div>`:""}<div class="pc-cols">${cols}</div></div>
    <ul class="prog-leg">${T.map(([k,n],j)=>`<li><i class="s${j+1}"></i>${n}</li>`).join("")}</ul>
-   <p class="prog-note">Tiden telles bare mens siden er åpen og du er i gang. Står den urørt i mer enn halvannet minutt, stopper telleren. Øving er Utdypende kort, Caser og Oversikt.</p>
-   <table class="sr-only"><caption>Minutter øvd siste 14 dager</caption><tr><th>Dato</th>${T.map(t=>`<th>${t[1]}</th>`).join("")}<th>Totalt</th></tr>${rows}</table>`;
+   <p class="prog-note">${isM?"Tiden telles bare mens siden er åpen og du er i gang. Står den urørt i mer enn halvannet minutt, stopper telleren.":"Hvert kort du snur, hvert quizspørsmål og hver oppgave i Øv teller som én."} Øving er Utdypende kort${isM?", Caser og Oversikt":""}.</p>
+   <table class="sr-only"><caption>Minutter og antall siste 14 dager</caption><tr><th>Dato</th>${T.map(t=>`<th>${t[1]}</th>`).join("")}<th>Totalt</th></tr>${rows}</table>`;
   sec.append(tip);
   sec.querySelector("#goalSel").onchange=e=>{set("syg-tgoal",+e.target.value);draw()};
-  sec.querySelectorAll(".pc").forEach(b=>{const sh=()=>{const i=+b.dataset.i,d=days[i],x=a[day(d)]||{};
-    tip.innerHTML=`<b>${i===13?"I dag":DN[d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+"."}</b>${T.map(([k,n],j)=>`<div><i class="s${j+1}"></i>${n}<span>${fm(x[k]||0)}</span></div>`).join("")}<div class="tt"><span>Totalt</span><span>${fm(SUM(x))}</span></div>`;
+  sec.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{set("syg-pmode",b.dataset.pm);draw();sec.querySelector(`[data-pm="${b.dataset.pm}"]`).focus()});
+  sec.querySelectorAll(".pc").forEach(b=>{const sh=()=>{const i=+b.dataset.i,d=days[i],xm=am[day(d)]||{},xc=ac[day(d)]||{};
+    tip.innerHTML=`<b>${i===13?"I dag":DN[d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+"."}</b>${T.map(([k,n],j)=>`<div><i class="s${j+1}"></i>${n}<span>${fm(xm[k]||0)} · ${xc[k]||0}</span></div>`).join("")}<div class="tt"><span>Totalt</span><span>${fm(SUM(xm))} · ${SUM(xc)}</span></div>`;
     tip.hidden=false;const r=b.getBoundingClientRect(),R=sec.getBoundingClientRect(),w=tip.offsetWidth;
     let l=r.left-R.left+r.width/2-w/2;l=Math.max(0,Math.min(l,R.width-w));tip.style.left=l+"px";tip.style.top=(r.top-R.top-tip.offsetHeight-6)+"px"};
    b.onmouseenter=sh;b.onfocus=sh;b.onclick=sh;b.onmouseleave=()=>tip.hidden=true;b.onblur=()=>tip.hidden=true});
@@ -4394,7 +4398,11 @@ body.on-hjem header.top{display:none}
 .pc-d .ds{display:none}@media (max-width:600px){.pc-d .dl{display:none}.pc-d .ds{display:inline}}
 .pc-d{white-space:nowrap;overflow:hidden}.prog-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
 .prog-tip{position:absolute;z-index:5;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px rgba(15,20,40,.12);padding:10px 12px;font-size:13.5px;min-width:150px;pointer-events:none}
-.prog-tip b{display:block;margin-bottom:6px}.prog-tip{white-space:nowrap}.pc-d{text-transform:none}.prog-tip div{display:flex;align-items:center;gap:7px;padding:2px 0}.prog-tip div span{margin-left:auto;font-variant-numeric:tabular-nums;padding-left:14px}.prog-tip i{width:9px;height:9px;border-radius:2px}.prog-tip .tt{border-top:1px solid var(--line);margin-top:5px;padding-top:5px;font-weight:600}
+.prog-tip b{display:block;margin-bottom:6px}.prog-head{align-items:center}.prog-stats{display:flex;gap:12px 40px;flex-wrap:wrap;margin-top:4px}.prog-num span{font-size:15px}@media (max-width:600px){.prog-stats{flex-wrap:nowrap;gap:24px}.prog-num b{font-size:28px}.prog-num span{font-size:13.5px}}
+.prog-row2{display:flex;justify-content:space-between;align-items:center;margin:30px 0 10px;gap:12px}
+.prog-tog{display:flex;border:1px solid var(--line)}.prog-tog button{font:inherit;font-size:13.5px;background:none;border:0;color:var(--muted);padding:6px 12px;cursor:pointer}
+.prog-tog button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}.prog-tog button:focus-visible{outline:2px solid var(--purple);outline-offset:1px}
+.prog-tip{white-space:nowrap}.prog-tip{white-space:nowrap}.pc-d{text-transform:none}.prog-tip div{display:flex;align-items:center;gap:7px;padding:2px 0}.prog-tip div span{margin-left:auto;font-variant-numeric:tabular-nums;padding-left:14px}.prog-tip i{width:9px;height:9px;border-radius:2px}.prog-tip .tt{border-top:1px solid var(--line);margin-top:5px;padding-top:5px;font-weight:600}
 :root[data-theme="dark"] .prog-tip{background:#1A2A47;border-color:#2E4167}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:600px){.pc-cols{gap:2px}.pc-stack{left:10%;right:10%}.pc-d{font-size:11px}.prog{margin-top:40px}}
