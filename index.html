@@ -4290,7 +4290,7 @@ body.on-hjem header.top{display:none}
   if(!b){if(!e.target.closest("#nvPop"))close();return}
   e.preventDefault();e.stopPropagation();if(cur===b){close();return}
   const r=R.find(x=>x.k===b.dataset.k),m=JSON.parse(b.dataset.m),[tol,c]=r.f(m);
-  pop.innerHTML=`<div class="nv-h"><span>${r.t}</span><button type="button" class="nv-x" aria-label="Lukk">×</button></div><p class="nv-v"><b>${b.textContent}</b></p><p class="nv-t ${c}">${tol}</p><p class="nv-n">${r.n}</p>`;
+  pop.innerHTML=`<div class="nv-h"><span>${r.t}</span><button type="button" class="nv-x" aria-label="Lukk">×</button></div><p class="nv-t ${c}">${tol}</p><p class="nv-n">${r.n}</p>`;
   pop.setAttribute("aria-label",r.t);pop.hidden=false;cur&&cur.setAttribute("aria-expanded","false");cur=b;b.setAttribute("aria-expanded","true");
   const br=b.getBoundingClientRect(),W=Math.min(320,innerWidth-24);pop.style.width=W+"px";
   let x=br.left+scrollX+br.width/2-W/2;x=Math.max(scrollX+12,Math.min(x,scrollX+innerWidth-W-12));
