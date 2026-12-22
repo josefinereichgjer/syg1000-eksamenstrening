@@ -540,7 +540,7 @@ ul.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;
 .src{color:var(--muted);font-size:.9em}
 .exs{background:#F1ECFB;border-left:4px solid #6E4BC4;border-radius:4px;padding:12px 16px;margin-top:12px}.exs .vt{color:#4E3591}</style>
 
-<script>document.documentElement.setAttribute("data-theme","light")</script>
+<script>(function(){var t="light";try{t=localStorage.getItem("syg-theme")==="dark"?"dark":"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
 <div class="wrap">
   <div class="topbar">
   <button class="brand" id="brand" type="button" aria-label="SYG1000, til oversikten">SYG1000</button>
@@ -557,6 +557,7 @@ ul.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;
       <button role="tab" id="t-quiz" aria-selected="false" data-view="quiz">Quiz</button>
     </nav>
   <button class="btn" id="acctBtn" type="button" hidden>Bruker</button>
+  <button class="themebtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Nattmodus" title="Nattmodus"><svg class="ic-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
   <button class="navbtn" id="navOpen" type="button" aria-haspopup="dialog">Meny</button>
   </div>
   <header class="top">
@@ -3851,7 +3852,7 @@ draw();})();
 .tk .tkw{padding-top:8px;border-top:1px dashed var(--line)}
 </style>
 <dialog id="navDlg" aria-label="Meny">
-  <div class="nvtop"><button class="brand" id="navBack" type="button">SYG1000</button><span class="sp"></span><button class="navbtn" id="navAcct" type="button">Logg inn</button><button class="navbtn" id="navClose" type="button">Lukk</button></div>
+  <div class="nvtop"><button class="brand" id="navBack" type="button">SYG1000</button><span class="sp"></span><button class="themebtn" id="themeBtn2" type="button" aria-pressed="false" aria-label="Nattmodus" title="Nattmodus"><svg class="ic-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button><button class="navbtn" id="navAcct" type="button">Logg inn</button><button class="navbtn" id="navClose" type="button">Lukk</button></div>
   <nav id="navBody" aria-label="Hovedmeny"></nav>
 </dialog>
 <script>
@@ -4239,5 +4240,144 @@ body.on-hjem header.top{display:none}
 .src,.gbody p.src,p.src{opacity:1!important;color:#666!important}
 .fc-top .addchip,.fc-top .chip.addchip,.fc-top #mineAdd{background:#fff!important;color:var(--purple)!important;border:1px solid var(--purple)!important}
 
+</style>
+<script>
+// Nattmodus: lagres på enheten
+(function(){const R=document.documentElement,B=[document.getElementById("themeBtn"),document.getElementById("themeBtn2")].filter(Boolean);
+ const sync=()=>{const d=R.getAttribute("data-theme")==="dark";B.forEach(b=>{b.setAttribute("aria-pressed",d);b.setAttribute("aria-label",d?"Dagmodus":"Nattmodus");b.title=d?"Dagmodus":"Nattmodus"});let m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m)}m.content=d?"#0E1A30":"#FFFFFF"};
+ B.forEach(b=>b.onclick=()=>{const d=R.getAttribute("data-theme")!=="dark";R.setAttribute("data-theme",d?"dark":"light");try{localStorage.setItem("syg-theme",d?"dark":"light")}catch(e){}sync()});sync()})();
+</script>
+<script>
+// Normalverdier: måleverdier i teksten får prikket strek og et lite vindu med normalverdi og tolkning
+(function(){
+ const num=x=>parseFloat(String(x).replace(",","."));
+ const R=[
+  {k:"rf",t:"Respirasjonsfrekvens",n:"Normalt ca. 12–20 per minutt hos voksne. Telles i et helt minutt.",
+   re:/(?:puster|respirasjonsfrekvens(?:en)?(?:\s+(?:er|på))?|pustefrekvensen(?:\s+(?:til|er))?|RF)\s*(\d{1,2})(?:\s*(?:ganger\s+i\s+minuttet|pr\.?\s*min\.?|per\s+min(?:utt)?))?/gi,
+   f:m=>{const v=+m[1];return v<9?["Svært lav, kan tyde på alvorlig tilstand","bad"]:v<12?["Under normalt (bradypné)","warn"]:v<=20?["Innenfor normalt","ok"]:v>=25?["Høy (takypné), kan tyde på alvorlig tilstand","bad"]:["Over normalt (takypné)","warn"]}},
+  {k:"sp",t:"Oksygenmetning (SpO₂)",n:"Normalt 95–100 %. Ved KOLS kan legen sette et lavere mål, ofte 88–92 %.",
+   re:/(?:SpO[₂2](?:\s+(?:er|på))?|oksygenmetning(?:en)?(?:\s+(?:til|er|på))?)\s*(\d{2,3})\s*%/gi,
+   f:m=>{const v=+m[1];return v>=95?["Innenfor normalt","ok"]:v>=92?["Litt lav","warn"]:["Lav, kan tyde på hypoksi","bad"]}},
+  {k:"pu",t:"Puls",n:"Normalt 60–100 slag per minutt. Vurder også rytme og fylde.",
+   re:/(?:puls(?:en)?(?:\s+(?:er|på))?)\s*(\d{2,3})(?:\s*(?:pr\.?\s*min\.?|per\s+min(?:utt)?|slag\s+i\s+minuttet))?/gi,
+   f:m=>{const v=+m[1];return v<60?["Under normalt (bradykardi)","warn"]:v<=100?["Innenfor normalt","ok"]:["Over normalt (takykardi)","warn"]}},
+  {k:"bt",t:"Blodtrykk",n:"Normalt under 140/90 mmHg. 140–159 systolisk er hypertensjon grad 1.",
+   re:/(\d{2,3})\s*\/\s*(\d{2,3})\s*mmHg/g,
+   f:m=>{const a=+m[1],b=+m[2];return a>=140?["Systolisk forhøyet","warn"]:b>=90?["Diastolisk på eller over grensen (90)","warn"]:a<100?["Lavt","warn"]:["Innenfor normalt","ok"]}},
+  {k:"te",t:"Kroppstemperatur",n:"Normalt ca. 36,5–37,5 °C (rektalt litt høyere). Over 38 °C regnes som feber.",
+   re:/(\d{2}(?:,\d)?)\s*°C/g,
+   f:m=>{const v=num(m[1]);return v<36?["Lav","warn"]:v<=37.5?["Innenfor normalt","ok"]:v<38?["Lett forhøyet","warn"]:v>=39?["Høy feber","bad"]:["Feber","warn"]}},
+  {k:"va",t:"Væskeinntak",n:"Tommelfingerregel: ca. 30 ml per kilo per døgn, for de fleste 1500–2000 ml. Behovet øker ved feber, svetting og diaré.",
+   re:/(\d{3,4})\s*ml\s*(?:i|per|pr\.?)\s*døgn(?:et)?/gi,
+   f:m=>{const v=+m[1];return v<1500?["For lite for de fleste voksne","warn"]:["Omtrent nok for de fleste","ok"]}}];
+ const SEL=".pt-case,.pt-ans,.story,.task .q,#card .face,#ucard,.answer";
+ const SKIP="button,a,label,textarea,input,select,[contenteditable],.nv,script,style";
+ function wrap(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.trim()&&!n.parentElement.closest(SKIP)?1:3});
+  const L=[];let n;while(n=w.nextNode())L.push(n);
+  for(const t of L){let txt=t.nodeValue,hits=[];
+   for(const r of R){r.re.lastIndex=0;let m;while(m=r.re.exec(txt))hits.push({i:m.index,e:m.index+m[0].length,r,m:[...m]})}
+   if(!hits.length)continue;hits.sort((a,b)=>a.i-b.i);
+   const f=document.createDocumentFragment();let p=0;
+   for(const h of hits){if(h.i<p)continue;f.append(txt.slice(p,h.i));const b=document.createElement("button");b.type="button";b.className="nv";b.textContent=txt.slice(h.i,h.e);b.dataset.k=h.r.k;b.dataset.m=JSON.stringify(h.m);b.setAttribute("aria-haspopup","dialog");f.append(b);p=h.e}
+   f.append(txt.slice(p));t.replaceWith(f)}}
+ let busy=false;const run=()=>{busy=true;document.querySelectorAll(SEL).forEach(wrap);busy=false};
+ const mo=new MutationObserver(()=>{if(busy)return;cancelAnimationFrame(run.f);run.f=requestAnimationFrame(()=>{mo.disconnect();run();mo.observe(document.body,{childList:true,subtree:true,characterData:true})})});
+ run();mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+ const pop=document.createElement("div");pop.id="nvPop";pop.setAttribute("role","dialog");pop.hidden=true;document.body.append(pop);let cur=null;
+ const close=()=>{if(pop.hidden)return;pop.hidden=true;cur&&cur.setAttribute("aria-expanded","false");const c=cur;cur=null;c&&c.focus({preventScroll:true})};
+ document.addEventListener("click",e=>{const b=e.target.closest(".nv");
+  if(!b){if(!e.target.closest("#nvPop"))close();return}
+  e.preventDefault();e.stopPropagation();if(cur===b){close();return}
+  const r=R.find(x=>x.k===b.dataset.k),m=JSON.parse(b.dataset.m),[tol,c]=r.f(m);
+  pop.innerHTML=`<div class="nv-h"><span>${r.t}</span><button type="button" class="nv-x" aria-label="Lukk">×</button></div><p class="nv-v"><b>${b.textContent}</b></p><p class="nv-t ${c}">${tol}</p><p class="nv-n">${r.n}</p>`;
+  pop.setAttribute("aria-label",r.t);pop.hidden=false;cur&&cur.setAttribute("aria-expanded","false");cur=b;b.setAttribute("aria-expanded","true");
+  const br=b.getBoundingClientRect(),W=Math.min(320,innerWidth-24);pop.style.width=W+"px";
+  let x=br.left+scrollX+br.width/2-W/2;x=Math.max(scrollX+12,Math.min(x,scrollX+innerWidth-W-12));
+  const ph=pop.offsetHeight,below=br.bottom+8+ph<innerHeight;pop.style.left=x+"px";pop.style.top=(below?br.bottom+scrollY+8:br.top+scrollY-ph-8)+"px";
+  pop.querySelector(".nv-x").onclick=close;pop.querySelector(".nv-x").focus({preventScroll:true})},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});addEventListener("resize",close);
+})();
+</script>
+<style id="normalverdier">
+.nv{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--purple);text-decoration-thickness:1.5px;text-underline-offset:4px;display:inline;text-align:inherit;letter-spacing:inherit}
+.nv:hover,.nv[aria-expanded="true"]{color:var(--purple)}.nv:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+#nvPop{position:absolute;z-index:1000;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px rgba(15,20,40,.14);padding:14px 16px 16px;box-sizing:border-box}
+#nvPop p{margin:0}.nv-h{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--purple);margin-bottom:6px}
+.nv-x{font:inherit;font-size:22px;line-height:1;background:none;border:0;color:var(--ink);cursor:pointer;width:32px;height:32px;margin:-6px -8px -6px 0}
+.nv-v{font-size:18px;margin-bottom:6px!important}.nv-t{font-weight:600;margin-bottom:10px!important}.nv-t.ok{color:#0F6B33}.nv-t.warn{color:#8A4B00}.nv-t.bad{color:#B91C1C}.nv-n{font-size:14.5px;line-height:1.5;color:var(--muted)}
+:root[data-theme="dark"] #nvPop{background:#1A2A47;border-color:#2E4167;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+:root[data-theme="dark"] .nv-t.ok{color:#5ED394}:root[data-theme="dark"] .nv-t.warn{color:#F5C46B}:root[data-theme="dark"] .nv-t.bad{color:#FF8F86}
+@media (prefers-reduced-motion:no-preference){#nvPop:not([hidden]){animation:upIn .2s ease both}}
+:root[data-theme="dark"] .topbar .tabs,:root[data-theme="dark"] #v-utd .seg{background:none!important;box-shadow:none!important}
+</style>
+<style id="natt">
+/* Nattmodus: mørk marineblå. Ligger sist. */
+.themebtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;flex:none}
+.themebtn .ic-sun,:root[data-theme="dark"] .themebtn .ic-moon{display:none}:root[data-theme="dark"] .themebtn .ic-sun{display:block}
+.themebtn:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.topbar .themebtn,.nvtop .themebtn,.themebtn:hover{background:none!important;border:0!important;box-shadow:none!important;min-width:0}
+.fc-sels .pt-sel{margin:0!important;box-sizing:border-box;min-width:0}.fc-sels{box-sizing:border-box;padding:0}@media (max-width:860px){.fc-sels .pt-sel,.fc-sels .pt-sel:first-child{flex:1 1 100%;max-width:none}}
+.topbar #themeBtn{order:3}@media (max-width:860px){.topbar #themeBtn{order:1}.topbar #acctBtn{order:1}}
+:root[data-theme="dark"]{color-scheme:dark;
+ --bg:#0E1A30;--mesh-base:#0E1A30;--mesh:none;--paper:#14223B;--field:#14223B;--glass:#14223B;--glass-hover:#1B2B48;--glass-brd:#2A3B5C;
+ --ink:#E9EDF6;--on-bg:#E9EDF6;--muted:#A8B3CA;--on-bg-muted:#A8B3CA;--slate:#C9D2E4;--line:#253553;--grid:#1D2C47;--ctl:#3A4D72;
+ --purple:#BCA6FF;--purple-deep:#D6C9FF;--head-on-bg:#BCA6FF;--sel-bg:#2A2752;
+ --green:#5ED394;--ok:#5ED394;--ok-soft:rgba(94,211,148,.14);--bad:#FF8F86;--bad-soft:rgba(255,143,134,.14);--red:#5ED394;--red-soft:rgba(94,211,148,.14);
+ --blue:#8DB4FF;--blue-soft:rgba(141,180,255,.14);--nuit:#8DB4FF;--midnight:#8DB4FF;--lime:#BCA6FF;--mantis:#5ED394;--panel-shadow:none}
+:root[data-theme="dark"] body,:root[data-theme="dark"] html{background:#0E1A30!important;color:var(--ink)}
+:root[data-theme="dark"] body{background-image:none!important}
+/* Flater */
+:root[data-theme="dark"] .pt-card,:root[data-theme="dark"] .face,:root[data-theme="dark"] .ucard,:root[data-theme="dark"] .qz-card,:root[data-theme="dark"] .journal,:root[data-theme="dark"] .gbox,:root[data-theme="dark"] .exbar,:root[data-theme="dark"] .task,:root[data-theme="dark"] dialog,:root[data-theme="dark"] .sresults{background:#14223B!important;border-color:#253553!important;color:var(--ink)}
+:root[data-theme="dark"] #navDlg,:root[data-theme="dark"] #navDlg::backdrop,:root[data-theme="dark"] .nvtop{background:#0E1A30!important}
+:root[data-theme="dark"] .journal,:root[data-theme="dark"] .tasks .task{background:transparent!important}
+:root[data-theme="dark"] .face.back,:root[data-theme="dark"] .ucard .back{background:#14223B!important}
+/* Felt og lister */
+:root[data-theme="dark"] .searchbar .sfield,:root[data-theme="dark"] .pt-sel,:root[data-theme="dark"] .pt-txt,:root[data-theme="dark"] .ansrte,:root[data-theme="dark"] .pt-ans,:root[data-theme="dark"] textarea,:root[data-theme="dark"] input[type="text"],:root[data-theme="dark"] input[type="email"],:root[data-theme="dark"] input:not([type]){background:#1A2A47!important;color:var(--ink)!important;border-color:#2E4167!important}
+:root[data-theme="dark"] .pt-sel select,:root[data-theme="dark"] select{color:var(--ink);background-color:transparent}
+:root[data-theme="dark"] select option,:root[data-theme="dark"] select optgroup{background:#14223B;color:#E9EDF6}
+:root[data-theme="dark"] ::placeholder{color:#8E9AB4!important;opacity:1}
+/* Knapper */
+:root[data-theme="dark"] .btn,:root[data-theme="dark"] .chip,:root[data-theme="dark"] .fc-top .chip,:root[data-theme="dark"] .qz-top .chip,:root[data-theme="dark"] .uacts button,:root[data-theme="dark"] .u-filter button,:root[data-theme="dark"] .extimes .chip,:root[data-theme="dark"] .rtb,:root[data-theme="dark"] .qz-top .chip.qzthbtn{background:transparent!important;color:var(--ink)!important;border-color:#3A4D72!important}
+:root[data-theme="dark"] .btn.primary,:root[data-theme="dark"] .btn.primary:hover{background:#BCA6FF!important;color:#120D2B!important;border-color:#BCA6FF!important}
+:root[data-theme="dark"] .fc-top .chip[aria-pressed="true"],:root[data-theme="dark"] .qz-top .chip[aria-pressed="true"],:root[data-theme="dark"] .uacts button[aria-pressed="true"],:root[data-theme="dark"] .uacts .uadd,:root[data-theme="dark"] .fc-top .addchip,:root[data-theme="dark"] .exbar .extimes .chip[aria-pressed="true"]{color:#BCA6FF!important;border-color:#BCA6FF!important}
+:root[data-theme="dark"] .u-filter [data-uf],:root[data-theme="dark"] .u-filter .ufrow button{border-color:transparent!important}
+:root[data-theme="dark"] .u-filter [data-uf][aria-pressed="true"],:root[data-theme="dark"] .u-filter .ufrow button[aria-pressed="true"]{background:#1C2B49!important;color:#BCA6FF!important}
+:root[data-theme="dark"] .btn.chk,:root[data-theme="dark"] .btn.star{background:none!important;border:0!important}
+:root[data-theme="dark"] .btn.chk{color:#5ED394!important}
+:root[data-theme="dark"] .task .row .savebtn.saved{color:#5ED394!important}
+/* Flervalg */
+:root[data-theme="dark"] .qz-opt{background:transparent!important;color:var(--ink)!important;border-color:#3A4D72!important}
+:root[data-theme="dark"] .qz-opt[aria-pressed="true"]{background:rgba(141,180,255,.12)!important;border-color:#8DB4FF!important}
+:root[data-theme="dark"] .qz-opt .bx{border-color:#6F80A3!important;background:transparent}
+:root[data-theme="dark"] .qz-opt.ok,:root[data-theme="dark"] .qz-opt.ok[aria-pressed="true"]{background:rgba(94,211,148,.12)!important;border-color:#5ED394!important}
+:root[data-theme="dark"] .qz-opt.bad,:root[data-theme="dark"] .qz-opt.bad[aria-pressed="true"]{background:rgba(255,143,134,.12)!important;border-color:#FF8F86!important}
+:root[data-theme="dark"] .qz-opt.ok .bx{background:#5ED394!important;border-color:#5ED394!important;color:#0E1A30!important}
+:root[data-theme="dark"] .qz-opt.bad .bx{background:#FF8F86!important;border-color:#FF8F86!important;color:#0E1A30!important}
+:root[data-theme="dark"] .qz-opt.miss{border-color:#5ED394!important}:root[data-theme="dark"] .qz-opt.miss .bx{border-color:#5ED394!important;color:#5ED394!important}
+:root[data-theme="dark"] .qz-fb.ok{color:#5ED394!important}:root[data-theme="dark"] .qz-fb.bad{color:#FF8F86!important}
+:root[data-theme="dark"] .vcol.ok{background:rgba(94,211,148,.10)!important}:root[data-theme="dark"] .vcol.no{background:rgba(255,143,134,.10)!important}
+:root[data-theme="dark"] .vcol.ok .vh{color:#5ED394!important}:root[data-theme="dark"] .vcol.no .vh{color:#FF8F86!important}
+/* Tekst og detaljer */
+:root[data-theme="dark"] .exs{background:#1C2B49!important}:root[data-theme="dark"] .exs .vt{color:#D6C9FF!important}
+:root[data-theme="dark"] .gstep span,:root[data-theme="dark"] .vh span{color:#0E1A30!important}
+:root[data-theme="dark"] .gstep span{background:#BCA6FF!important}
+:root[data-theme="dark"] .ub .tt li .tgx.R{background:#2B2B5A!important;color:#D6D6FF!important}:root[data-theme="dark"] .ub .tt li .tgx.S{background:#1E3F2E!important;color:#B5EDC8!important}
+:root[data-theme="dark"] .face .cat .stbadge,:root[data-theme="dark"] .btn.star{color:#E8C25A!important}
+:root[data-theme="dark"] .src,:root[data-theme="dark"] .gbody p.src,:root[data-theme="dark"] p.src{color:#A8B3CA!important}
+:root[data-theme="dark"] .foot{border-top-color:#1F2E4B!important}
+:root[data-theme="dark"] .sresults mark{background:#5B4A00;color:#FFF3C4}
+:root[data-theme="dark"] .ansrte mark,:root[data-theme="dark"] .ansrte [style*="background"]{color:#111!important}
+:root[data-theme="dark"] .rtleaf.rton{background:rgba(94,211,148,.14)!important}
+:root[data-theme="dark"] .check,:root[data-theme="dark"] .cnote{border-left-color:#BCA6FF!important}
+:root[data-theme="dark"] .check h4{color:#5ED394!important}
+:root[data-theme="dark"] .dot[style*="FFFFFF"],:root[data-theme="dark"] .dot[style*="ffffff"]{box-shadow:none}
+:root[data-theme="dark"] .bar,:root[data-theme="dark"] .qz-bar{background:#253553!important}
+:root[data-theme="dark"] .kmd td,:root[data-theme="dark"] table td,:root[data-theme="dark"] table th{border-color:#253553!important;color:var(--ink)}
+:root[data-theme="dark"] .hm-kick,:root[data-theme="dark"] .pt-tag,:root[data-theme="dark"] .hm-ic,:root[data-theme="dark"] .cicon,:root[data-theme="dark"] .lic{color:#BCA6FF!important}
+:root[data-theme="dark"] .gsec summary:hover{color:#BCA6FF}
+:root[data-theme="dark"] .journal .photo img{filter:brightness(.85)}
+:root[data-theme="dark"] .fc-top #mineAdd,:root[data-theme="dark"] .fc-top .chip.addchip{background:transparent!important;color:#BCA6FF!important;border-color:#BCA6FF!important}
+:root[data-theme="dark"] .qz-opt[aria-pressed="true"]:not(.ok):not(.bad) .bx{background:#8DB4FF!important;border-color:#8DB4FF!important;color:#0E1A30!important}
 </style>
 </body></html>
