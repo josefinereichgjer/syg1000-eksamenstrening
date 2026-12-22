@@ -3158,11 +3158,11 @@ function renderPT(){
   $("ptShuf").onclick=()=>{const k=uMode+ptNeed,a=L.map((_,j)=>j);for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}ptOrd[k]=a.map(j=>ptOrd[k][j]);ptIdx[uMode]=0;renderPT()};
   if($("ptReset"))$("ptReset").onclick=()=>{if(uMode==="MC")delete ptPick[it.id];else{delete ptSel[it.id];delete ptChecked[it.id]}renderPT()};
   if($("ptNeedSel"))$("ptNeedSel").onchange=e=>{ptNeed=e.target.value;ptIdx.MC=0;renderPT();$("ptNeedSel").focus({preventScroll:true})};
-  el.querySelectorAll("[data-mco]").forEach(b=>b.onclick=()=>{const k=+b.dataset.mco;ptPick[it.id]=k;ptP.mc[it.id]=k===0?1:0;ptSave();renderPT();const w=el.querySelector(".qz-fb");w&&w.focus&&w.setAttribute("tabindex","-1");w&&w.focus({preventScroll:true})});
+  el.querySelectorAll("[data-mco]").forEach(b=>b.onclick=()=>{const k=+b.dataset.mco;ptPick[it.id]=k;window.sygLog&&sygLog("o");ptP.mc[it.id]=k===0?1:0;ptSave();renderPT();const w=el.querySelector(".qz-fb");w&&w.focus&&w.setAttribute("tabindex","-1");w&&w.focus({preventScroll:true})});
   el.querySelectorAll("[data-ffo]").forEach(b=>b.onclick=()=>{const s2=ptSel[it.id]||(ptSel[it.id]=new Set()),k=+b.dataset.ffo;s2.has(k)?s2.delete(k):s2.add(k);renderPT();const f=el.querySelector(`[data-ffo="${k}"]`);f&&f.focus({preventScroll:true})});
-  if($("ffCheck"))$("ffCheck").onclick=()=>{ptChecked[it.id]=1;const sel=ptSel[it.id],real=it.f.filter(x=>x[1]).length;ptP.ff[it.id]=it.f.filter((x,k)=>x[1]&&sel.has(k)).length+"/"+real;ptSave();renderPT()};
+  if($("ffCheck"))$("ffCheck").onclick=()=>{ptChecked[it.id]=1;window.sygLog&&sygLog("o");const sel=ptSel[it.id],real=it.f.filter(x=>x[1]).length;ptP.ff[it.id]=it.f.filter((x,k)=>x[1]&&sel.has(k)).length+"/"+real;ptSave();renderPT()};
   if($("eqTxt")){let tm;$("eqTxt").oninput=e=>{const v=e.target.value;$("eqWords").textContent=(v.trim()?v.trim().split(/\s+/).length:0)+" ord · lagres automatisk";clearTimeout(tm);tm=setTimeout(()=>S.set("syg-eq-"+it.id,v),300)}}
-  if($("eqShow"))$("eqShow").onclick=()=>{ptShow[it.id]=1;if(!ptP.eq[it.id]){ptP.eq[it.id]=[];ptSave()}renderPT()};
+  if($("eqShow"))$("eqShow").onclick=()=>{ptShow[it.id]=1;window.sygLog&&sygLog("o");if(!ptP.eq[it.id]){ptP.eq[it.id]=[];ptSave()}renderPT()};
   el.querySelectorAll("[data-eqk]").forEach(c=>c.onchange=()=>{const t=new Set(ptP.eq[it.id]||[]),k=+c.dataset.eqk;c.checked?t.add(k):t.delete(k);ptP.eq[it.id]=[...t];ptSave();$("eqScore").textContent=t.size});
 }
 if(!S.get("syg-pt-seen",false)){S.set("syg-pt-seen",true);uMode="MC";S.set("u-mode","MC")}
@@ -3506,7 +3506,7 @@ const QUIZ=[["SYG1000", "Hva er riktig rekkefølge i sykepleieprosessen?", ["Dat
    if(multi){sel.has(k)?sel.delete(k):sel.add(k);render()}else{sel=new Set([k]);finish(q)}});
   const c=document.getElementById("qzchk");if(c)c.onclick=()=>finish(q);
   document.getElementById("qzprev").onclick=()=>go(i-1);document.getElementById("qznext").onclick=()=>go(i+1)}
- function finish(q){done=true;ans[i]={sel:new Set(sel),done:true};if(isOk(q,ans[i])){known.add(q.id);saveQ()}tally();render()}
+ function finish(q){done=true;window.sygLog&&sygLog("q");ans[i]={sel:new Set(sel),done:true};if(isOk(q,ans[i])){known.add(q.id);saveQ()}tally();render()}
  document.addEventListener("click",e=>{if(qthOpen&&!e.target.closest(".qzdd")){qthOpen=false;top()}});
  document.addEventListener("keydown",e=>{if(qthOpen&&e.key==="Escape"){qthOpen=false;top();document.getElementById("qzthbtn")?.focus()}});
  window.renderQuiz=function(){if(!started){if(!restore(S.get("qz-state",null)))start()}else render()};
@@ -4312,6 +4312,94 @@ body.on-hjem header.top{display:none}
 :root[data-theme="dark"] .topbar .tabs,:root[data-theme="dark"] #v-utd .seg{background:none!important;box-shadow:none!important}
 </style>
 <style id="tema-bredde">#v-utd .pt-sel{width:100%;max-width:560px;box-sizing:border-box;margin-left:auto!important;margin-right:auto!important}@media (max-width:860px){#v-utd .pt-sel{max-width:none}}</style>
+<script>
+// ---- Dagens mål og fremgang ----
+(function(){
+ const H=document.getElementById("v-hjem");if(!H)return;
+ const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+ const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+ const day=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ const T=[["k","Flashcards"],["q","Quiz"],["o","Øving"]];
+ const SUM=x=>x?(x.k||0)+(x.q||0)+(x.o||0):0;
+ window.sygLog=function(t){const a=get("syg-act",{}),d=day(new Date());a[d]=a[d]||{};a[d][t]=(a[d][t]||0)+1;
+  const ks=Object.keys(a).sort();while(ks.length>120)delete a[ks.shift()];set("syg-act",a);if(!H.hidden)draw()};
+ const card=document.getElementById("card");
+ if(card)new MutationObserver(m=>{for(const r of m)if(!r.oldValue||!r.oldValue.includes("flipped"))if(card.classList.contains("flipped")){sygLog("k");break}}).observe(card,{attributes:true,attributeFilter:["class"],attributeOldValue:true});
+ // Tid: teller bare når siden er synlig og du har gjort noe det siste halvannet minuttet
+ let last=Date.now();["pointerdown","keydown","scroll","input","touchstart","wheel"].forEach(e=>addEventListener(e,()=>{last=Date.now()},{passive:true,capture:true}));
+ const VC={"v-kort":"k","v-quiz":"q","v-utd":"o","v-caser":"o","v-guide":"o"};
+ setInterval(()=>{if(document.visibilityState!=="visible"||Date.now()-last>90000)return;
+  let c=null;for(const id in VC){const el=document.getElementById(id);if(el&&!el.hidden){c=VC[id];break}}if(!c)return;
+  const t=get("syg-time",{}),d=day(new Date());t[d]=t[d]||{};t[d][c]=(t[d][c]||0)+5;const ks=Object.keys(t).sort();while(ks.length>120)delete t[ks.shift()];set("syg-time",t)},5000);
+ const fm=m=>{m=Math.round(m);return m<60?m+" min":Math.floor(m/60)+" t"+(m%60?" "+m%60+" min":"")};
+ const sec=document.createElement("section");sec.className="prog";sec.setAttribute("aria-labelledby","progH");H.append(sec);
+ const tip=document.createElement("div");tip.className="prog-tip";tip.hidden=true;
+ const DN=["sø","ma","ti","on","to","fr","lø"];
+ function draw(){
+  const raw=get("syg-time",{}),a={};for(const d in raw){a[d]={};for(const k in raw[d])a[d][k]=raw[d][k]/60}const cnt=SUM(get("syg-act",{})[day(new Date())]);const goal=+get("syg-tgoal",30),now=new Date(),days=[];
+  for(let i=13;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);days.push(d)}
+  const today=SUM(a[day(now)]),pct=Math.min(100,today/goal*100);
+  let run=0;{const d=new Date(now);if(SUM(a[day(d)])<goal)d.setDate(d.getDate()-1);while(SUM(a[day(d)])>=goal){run++;d.setDate(d.getDate()-1)}}
+  const max=Math.max(goal*1.25,...days.map(d=>SUM(a[day(d)])*1.1));
+  const left=Math.max(0,goal-today);
+  const msg=(today>=goal?"Dagens mål er nådd. Bra jobba!":today>=1?`${fm(left)} igjen til dagens mål`:"Du har ikke øvd i dag ennå")+(cnt?` · ${cnt} ${cnt===1?"oppgave":"oppgaver og kort"} i dag`:"");
+  const cols=days.map((d,i)=>{const x=a[day(d)]||{},tot=SUM(x),isT=i===13;
+   const segs=T.map(([k],j)=>x[k]?`<i class="s${j+1}" style="height:${x[k]/max*100}%"></i>`:"").join("");
+   const lab=`${isT?"I dag":DN[d.getDay()]+" "+d.getDate()+"."}: ${fm(tot)} totalt`+(tot?", "+T.map(([k,n])=>`${n} ${fm(x[k]||0)}`).join(", "):"");
+   return `<button type="button" class="pc${isT?" today":""}${tot>=goal?" hit":""}" data-i="${i}" aria-label="${lab}"><span class="pc-plot"><span class="pc-stack">${tot>=1?`<em>${Math.round(tot)}</em>`:""}${segs}</span></span><span class="pc-d">${isT?'<span class="dl">i dag</span><span class="ds">'+DN[d.getDay()]+"</span>":DN[d.getDay()]}</span></button>`}).join("");
+  const rows=days.map(d=>{const x=a[day(d)]||{};return `<tr><th>${day(d)}</th>${T.map(([k])=>`<td>${Math.round(x[k]||0)}</td>`).join("")}<td>${Math.round(SUM(x))}</td></tr>`}).join("");
+  sec.innerHTML=`<div class="prog-head"><div><div class="prog-k" id="progH">Dagens mål</div><p class="prog-num"><b>${Math.round(today)}</b> min av ${fm(goal)} i dag</p></div>
+   <label class="pt-sel prog-sel"><span>MÅL</span><select id="goalSel" aria-label="Mål per dag">${[15,30,45,60,90].map(n=>`<option value="${n}"${n===goal?" selected":""}>${fm(n)} per dag</option>`).join("")}</select></label></div>
+   <div class="prog-bar" role="progressbar" aria-label="Dagens mål" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.round(Math.min(today,goal))}" aria-valuetext="${fm(today)} av ${fm(goal)}"><i style="width:${pct}%"></i></div>
+   <p class="prog-msg">${msg}${run>1?` · mål nådd ${run} dager på rad`:""}</p>
+   <div class="prog-k prog-k2">Minutter øvd, siste 14 dager</div>
+   <div class="prog-chart"><div class="pc-goal" style="bottom:calc(26px + (100% - 26px) * ${goal/max})"><span>mål ${goal} min</span></div><div class="pc-cols">${cols}</div></div>
+   <ul class="prog-leg">${T.map(([k,n],j)=>`<li><i class="s${j+1}"></i>${n}</li>`).join("")}</ul>
+   <p class="prog-note">Tiden telles bare mens siden er åpen og du er i gang. Står den urørt i mer enn halvannet minutt, stopper telleren. Øving er Utdypende kort, Caser og Oversikt.</p>
+   <table class="sr-only"><caption>Minutter øvd siste 14 dager</caption><tr><th>Dato</th>${T.map(t=>`<th>${t[1]}</th>`).join("")}<th>Totalt</th></tr>${rows}</table>`;
+  sec.append(tip);
+  sec.querySelector("#goalSel").onchange=e=>{set("syg-tgoal",+e.target.value);draw()};
+  sec.querySelectorAll(".pc").forEach(b=>{const sh=()=>{const i=+b.dataset.i,d=days[i],x=a[day(d)]||{};
+    tip.innerHTML=`<b>${i===13?"I dag":DN[d.getDay()]+" "+d.getDate()+"."+(d.getMonth()+1)+"."}</b>${T.map(([k,n],j)=>`<div><i class="s${j+1}"></i>${n}<span>${fm(x[k]||0)}</span></div>`).join("")}<div class="tt"><span>Totalt</span><span>${fm(SUM(x))}</span></div>`;
+    tip.hidden=false;const r=b.getBoundingClientRect(),R=sec.getBoundingClientRect(),w=tip.offsetWidth;
+    let l=r.left-R.left+r.width/2-w/2;l=Math.max(0,Math.min(l,R.width-w));tip.style.left=l+"px";tip.style.top=(r.top-R.top-tip.offsetHeight-6)+"px"};
+   b.onmouseenter=sh;b.onfocus=sh;b.onclick=sh;b.onmouseleave=()=>tip.hidden=true;b.onblur=()=>tip.hidden=true});
+ }
+ draw();new MutationObserver(()=>{if(!H.hidden)draw()}).observe(H,{attributes:true,attributeFilter:["hidden"]});
+ addEventListener("storage",e=>{if(["syg-act","syg-time","syg-tgoal"].includes(e.key))draw()});
+})();
+</script>
+<style id="fremgang">
+.prog{--s1:#6a4ce2;--s2:#00b894;--s3:#f47230;position:relative;max-width:760px;margin:56px auto 0;padding:28px 0 0;border-top:1px solid var(--line)}
+:root[data-theme="dark"] .prog{--s1:#9887ef;--s2:#00a888;--s3:#e76624}
+.prog .s1{background:var(--s1)}.prog .s2{background:var(--s2)}.prog .s3{background:var(--s3)}
+.prog-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.prog-k{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.prog-k2{margin:30px 0 10px}
+.prog-num{margin:6px 0 0;font-size:17px;color:var(--muted)}.prog-num b{font-size:34px;font-weight:500;color:var(--ink);margin-right:4px;letter-spacing:-.01em}
+.prog-sel{margin:0!important;min-width:180px}
+.prog-bar{height:8px;background:var(--line);margin-top:16px;border-radius:4px;overflow:hidden}.prog-bar i{display:block;height:100%;background:var(--purple);border-radius:4px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.prog-msg{margin:10px 0 0;font-size:14.5px;color:var(--muted)}
+.prog-chart{position:relative;height:180px;margin-top:14px;padding-bottom:26px}
+.pc-goal{position:absolute;left:0;right:0;border-top:1.5px dashed var(--muted);opacity:.7;z-index:1;pointer-events:none}
+.pc-goal span{position:absolute;right:0;top:-19px;font-size:12px;color:var(--muted);background:var(--bg);padding-left:6px}
+.pc-cols{position:absolute;inset:0;display:flex;gap:4px}
+.pc{flex:1;display:flex;flex-direction:column;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;min-width:0}
+.pc:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.pc-plot{flex:1;position:relative;display:block}.pc-stack{position:absolute;left:18%;right:18%;bottom:0;top:0;display:flex;flex-direction:column-reverse;gap:2px}
+.pc-stack i{display:block;width:100%;flex:none}.pc-stack i:last-of-type{border-radius:4px 4px 0 0}
+.pc-stack em{font-style:normal;font-size:12px;color:var(--muted);text-align:center;line-height:1;margin-bottom:3px;order:99}
+.pc:hover .pc-stack i,.pc:focus-visible .pc-stack i{filter:brightness(1.08)}
+.pc-d{height:26px;line-height:26px;font-size:12px;color:var(--muted);text-align:center}.pc.today .pc-d{color:var(--ink);font-weight:600}
+.prog-leg{list-style:none;display:flex;gap:18px;padding:0;margin:8px 0 0;font-size:14px;color:var(--ink)}.prog-leg li{display:flex;align-items:center;gap:7px}.prog-leg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.pc-d .ds{display:none}@media (max-width:600px){.pc-d .dl{display:none}.pc-d .ds{display:inline}}
+.pc-d{white-space:nowrap;overflow:hidden}.prog-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.prog-tip{position:absolute;z-index:5;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px rgba(15,20,40,.12);padding:10px 12px;font-size:13.5px;min-width:150px;pointer-events:none}
+.prog-tip b{display:block;margin-bottom:6px}.prog-tip{white-space:nowrap}.pc-d{text-transform:none}.prog-tip div{display:flex;align-items:center;gap:7px;padding:2px 0}.prog-tip div span{margin-left:auto;font-variant-numeric:tabular-nums;padding-left:14px}.prog-tip i{width:9px;height:9px;border-radius:2px}.prog-tip .tt{border-top:1px solid var(--line);margin-top:5px;padding-top:5px;font-weight:600}
+:root[data-theme="dark"] .prog-tip{background:#1A2A47;border-color:#2E4167}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){.pc-cols{gap:2px}.pc-stack{left:10%;right:10%}.pc-d{font-size:11px}.prog{margin-top:40px}}
+@media (prefers-reduced-motion:no-preference){.pc-stack i{animation:pcUp .5s cubic-bezier(.2,.7,.2,1) both;transform-origin:bottom}@keyframes pcUp{from{transform:scaleY(0)}}}
+</style>
 <style id="natt">
 /* Nattmodus: mørk marineblå. Ligger sist. */
 .themebtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;flex:none}
