@@ -3128,9 +3128,13 @@ const ptDay=d=>{const x=d||new Date();return x.getFullYear()+"-"+String(x.getMon
 function ptSave(){const t=ptDay();if(!ptP.days.includes(t)){ptP.days.push(t);ptP.days=ptP.days.slice(-90)}S.set("syg-pt",ptP);try{savePrefs()}catch(e){}}
 function ptStreak(){const D=new Set(ptP.days);let d=new Date(),n=0;if(!D.has(ptDay(d)))d.setDate(d.getDate()-1);while(D.has(ptDay(d))){n++;d.setDate(d.getDate()-1)}return n}
 const ptHash=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h};
-const ptOpts=m=>m.o.map((t,i)=>[t,i]).sort((a,b)=>ptHash(m.id+a[0])-ptHash(m.id+b[0]));
+const ptMix=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+const ptOM={};const ptOpts=m=>ptOM[m.id]||(ptOM[m.id]=ptMix(m.o.map((t,i)=>[t,i])));
+// Spørsmål som bygger på det forrige, holdes sammen når rekkefølgen blandes
+const PT_FOLLOW={m5:"m4",m19:"m7",e2:"e1"};
+function ptRandOrd(L){const g=[],at={};L.forEach((x,i)=>{const f=PT_FOLLOW[x.id];if(f&&at[f]!=null)g[at[f]].push(i);else{at[x.id]=g.length;g.push([i])}});return ptMix(g).flat()}
 function ptList(){if(uMode!=="MC")return PT[uMode];return PT.MC.filter(m=>ptNeed==="all"||m.n===ptNeed)}
-function ptSeq(){const L=ptList(),k=uMode+ptNeed;if(!ptOrd[k]||ptOrd[k].length!==L.length)ptOrd[k]=L.map((_,i)=>i);return ptOrd[k].map(i=>L[i])}
+function ptSeq(){const L=ptList(),k=uMode+ptNeed;if(!ptOrd[k]||ptOrd[k].length!==L.length)ptOrd[k]=ptRandOrd(L);return ptOrd[k].map(i=>L[i])}
 const PTN={R:"Respirasjon",S:"Sirkulasjon",T:"Temperatur",V:"Væske og ernæring",E:"Eliminasjon",A:"Aktivitet",O:"Søvn og hvile",H:"Personlig hygiene",X:"Seksualitet",G:"Sykepleieprosessen og smittevern"};
 function renderPT(){
   document.querySelectorAll("[data-umode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.umode===uMode));
@@ -3155,7 +3159,7 @@ function renderPT(){
   el.innerHTML=`${head}<p class="pt-intro">${intro}</p>${filt}<div class="pt-card${anim?" pt-in":""}">${body}</div><div class="pt-nav"><button type="button" class="btn" id="ptPrev">← Forrige</button><span class="pt-meta">${i+1} / ${n}</span><button type="button" class="btn" id="ptNext">Neste →</button></div><div class="pt-nav2"><button type="button" class="btn" id="ptShuf">Bland</button>${uMode==="MC"||uMode==="FF"?`<button type="button" class="btn" id="ptReset">Prøv igjen</button>`:""}</div>`;
   const $=id=>document.getElementById(id),go=d=>{ptIdx[uMode]+=d;renderPT();el.scrollIntoView({block:"start"})};
   $("ptPrev").onclick=()=>go(-1);$("ptNext").onclick=()=>go(1);
-  $("ptShuf").onclick=()=>{const k=uMode+ptNeed,a=L.map((_,j)=>j);for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}ptOrd[k]=a.map(j=>ptOrd[k][j]);ptIdx[uMode]=0;renderPT()};
+  $("ptShuf").onclick=()=>{const k=uMode+ptNeed;ptOrd[k]=ptRandOrd(L);L.forEach(x=>delete ptOM[x.id]);ptIdx[uMode]=0;renderPT()};
   if($("ptReset"))$("ptReset").onclick=()=>{if(uMode==="MC")delete ptPick[it.id];else{delete ptSel[it.id];delete ptChecked[it.id]}renderPT()};
   if($("ptNeedSel"))$("ptNeedSel").onchange=e=>{ptNeed=e.target.value;ptIdx.MC=0;renderPT();$("ptNeedSel").focus({preventScroll:true})};
   el.querySelectorAll("[data-mco]").forEach(b=>b.onclick=()=>{const k=+b.dataset.mco;ptPick[it.id]=k;window.sygLog&&sygLog("o");ptP.mc[it.id]=k===0?1:0;ptSave();renderPT();const w=el.querySelector(".qz-fb");w&&w.focus&&w.setAttribute("tabindex","-1");w&&w.focus({preventScroll:true})});
@@ -4408,7 +4412,7 @@ body.on-hjem header.top{display:none}
 @media (max-width:600px){.pc-cols{gap:2px}.pc-stack{left:10%;right:10%}.pc-d{font-size:11px}.prog{margin-top:96px}}
 @media (prefers-reduced-motion:no-preference){.pc-stack i{animation:pcUp .5s cubic-bezier(.2,.7,.2,1) both;transform-origin:bottom}@keyframes pcUp{from{transform:scaleY(0)}}}
 </style>
-<style>.qz-fb:focus{outline:none}</style>
+<style>.qz-fb:focus,.qz-fb:focus-visible,.qz-fb[tabindex]:focus{outline:none!important;box-shadow:none!important}</style>
 <style id="natt">
 /* Nattmodus: mørk marineblå. Ligger sist. */
 .themebtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;flex:none}
