@@ -2499,7 +2499,7 @@ function mcBody(c,t,i,X){
   return `<div class="qz-opts" role="group" aria-label="Svaralternativer">${t.mc.o.map((o,k)=>{
     const cls=!show?"":k===t.mc.c?(p<0?" miss":" ok"):k===p?" bad":"",mark=!show?(k===p?"✓":""):k===t.mc.c?"✓":k===p?"✗":"";
     return `<button type="button" class="qz-opt${cls}" data-mc="${k}" aria-pressed="${k===p}"${show||(X&&X.stage!=="run")?" disabled":""}><span class="bx">${mark}</span><span>${esc(o)}</span></button>`}).join("")}</div>${
-    show?`<div class="qz-fb ${ok?"ok":"bad"}" role="status">${ok?"Riktig!":p<0?"Ikke besvart.":"Feil."}</div>${X?"":`<div class="row"><button class="btn" type="button" data-mcreset>Prøv igjen</button></div>`}`:""}`}
+    show?`${ok||p<0?`<div class="qz-fb ${ok?"ok":"bad"}" role="status">${ok?"Riktig!":"Ikke besvart."}</div>`:""}${X?"":`<div class="row"><button class="btn" type="button" data-mcreset>Prøv igjen</button></div>`}`:""}`}
 function mcWire(c,t,i,X){
   const el=document.getElementById(`mc-${c.id}-${i}`),key=`${X?"syg-exm":"syg-ans"}-${c.id}-${i}`;if(!el)return;
   const set=v=>{S.set(key,v);if(!X)saveTask(c.id,i,300);el.innerHTML=mcBody(c,t,i,X);mcWire(c,t,i,X);const f=el.querySelector(v===""?"[data-mc]":X?`[data-mc="${v}"]`:"[data-mcreset]");f&&f.focus({preventScroll:true})};
@@ -3500,7 +3500,7 @@ const QUIZ=[["SYG1000", "Hva er riktig rekkefølge i sykepleieprosessen?", ["Dat
   const ok=done&&q.c.length===sel.size&&q.c.every(k=>sel.has(k));
   st.innerHTML=`<div class="qz-prog"><span>Spørsmål ${i+1} av ${list.length}</span><span>${right} riktig · ${arr().filter(x=>inF(x)&&known.has(x.id)).length} av ${arr().filter(inF).length} kan</span></div><div class="qz-bar"><i style="width:${i/list.length*100}%"></i></div>
   <div class="qz-card${multi?" multi":""}"><div class="qz-tag">${q.t}${q.th?" · "+q.th:""}</div><div class="qz-q">${esc(q.q)}</div>${multi?`<p class="qz-hint">Flere svar er riktige${q.t==="SYG1000"?"":" ("+q.c.length+")"}. Velg alle du mener stemmer.</p>`:""}<div class="qz-opts">${opts}</div>
-  ${done?`<div class="qz-fb ${ok?"ok":"bad"}">${ok?"Riktig!":"Ikke helt. Riktig svar er markert med grønt."}</div>`:""}
+  ${done&&ok?`<div class="qz-fb ok">Riktig!</div>`:""}
   <div class="qz-act">${!done&&multi?`<button class="btn primary" id="qzchk"${sel.size?"":" disabled"}>Sjekk svar</button>`:""}</div><div class="qz-nav"><button class="btn qz-arr" id="qzprev" aria-label="Forrige spørsmål"${i?"":" disabled"}>←</button><button class="btn qz-arr${done?" primary":""}" id="qznext" aria-label="${i+1<list.length?"Neste spørsmål":"Se resultat"}">→</button></div></div>`;
   st.querySelectorAll(".qz-opt").forEach(b=>b.onclick=()=>{if(done)return;const k=+b.dataset.k;
    if(multi){sel.has(k)?sel.delete(k):sel.add(k);render()}else{sel=new Set([k]);finish(q)}});
