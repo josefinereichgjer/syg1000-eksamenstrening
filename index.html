@@ -2203,95 +2203,290 @@ CASES.push({
    "verb": "Beskriv",
    "weight": 10,
    "q": "<b>Beskriv</b> hvordan de ni (9) fysiologiske grunnleggende behovene er påvirket, eller kan bli påvirket (risiko) hos pasienten i caset (Henny).<br>Bruk eksempel fra caset i besvarelsen.<br>(Oppgaven teller 10 % av endelig karakter)",
-   "answer": "<p><b>Respirasjon</b> er påvirket fordi Henny har moderat dyspné, og SpO₂ er 94 %, litt under normalt (95–100 %). Respirasjonsfrekvensen er 19 per minutt, som er innenfor normalområdet (12–20). Når hun er mest sengeliggende, puster hun lettere overfladisk, og det gir risiko for opphopning av slim og lungebetennelse.</p><p><b>Sirkulasjon</b> er påvirket fordi hun har perifere ødemer i underekstremitetene. Huden på hælene er rød, smertefull og blekner ikke ved trykk, og det tyder på trykksår kategori 1. Pulsen på 90 er innenfor normalområdet, mens det diastoliske blodtrykket på 90 ligger på grensen til forhøyet. Sengeleie gjør at muskel-vene-pumpen brukes lite, og det gir risiko for blodpropp (venetrombose).</p><p><b>Temperatur</b> er påvirket fordi hun har feber med rektal temperatur på 39,1 °C, sannsynligvis på grunn av urinveisinfeksjonen.</p><p><b>Væske og ernæring</b> er påvirket fordi hun har dårlig matlyst, spiser lite og har gått noe ned i vekt de siste årene. Hun drikker bare ca. ett glass saft til måltidene og en kopp kaffe om dagen. Feberen øker behovet for væske og energi, så hun har risiko for dehydrering og underernæring.</p><p><b>Eliminasjon</b> er påvirket fordi hun er inkontinent for urin og avføring og bruker hjelpemiddel. Hun har også svie og smerte ved vannlating og påvist urinveisinfeksjon med <i>E. coli</i>. Lite drikke og lite aktivitet gir risiko for obstipasjon.</p><p><b>Aktivitet</b> er påvirket fordi hun er stiv, har nedsatt gangfunksjon, er avhengig av rullator og føler seg ustø. Den siste uka har hun vært mest sengeliggende. Det gir risiko for fall, tap av muskelkraft og stivere ledd.</p><p><b>Personlig hygiene</b> er påvirket fordi smerter og stivhet gjør at hun ikke klarer å ivareta hygienen selv. Fukt fra urin og avføring kan skade huden, og det øker risikoen for hudskader og trykksår.</p><p><b>Søvn og hvile</b> er påvirket fordi hun sover dårlig med flere oppvåkninger og ofte er trøtt på dagtid. Smerter, tung pust og feber kan forstyrre søvnen ytterligere.</p><p><b>Seksualitet</b> kan bli påvirket (risiko) fordi inkontinens, smerter og behov for hjelp til intimt stell kan svekke selvbildet og opplevelsen av å være kvinne. Hun er også enke og kan savne nærhet.</p>",
+   "answer": "<p><b>Respirasjon</b> er påvirket. Henny har moderat dyspné, altså en opplevelse av tung pust, og SpO₂ er 94 %. Det er lavere enn normalverdien på rundt 97 % som pensum oppgir. Respirasjonsfrekvensen er 19 per minutt, innenfor normalområdet (12–20). Fordi hun er mest sengeliggende og ligger mye i ro, ventileres de nedre lungeavsnittene dårligere, og det gir risiko for slimopphopning, atelektase og lungebetennelse.</p>\n<p><b>Sirkulasjon</b> er påvirket. Hun har perifere ødemer i underekstremitetene. Huden på hælene er rød, smertefull og blekner ikke ved trykk, som er tegn på trykksår kategori 1. Puls 90 er innenfor normalområdet, mens diastolisk blodtrykk på 90 ligger på grensen til forhøyet. Sengeleie gjør at muskel-vene-pumpen brukes lite, og det gir risiko for venøs trombose.</p>\n<p><b>Temperatur</b> er påvirket. Rektal temperatur er 39,1 °C, altså feber, mest sannsynlig på grunn av urinveisinfeksjonen. Feber øker stoffskiftet og behovet for væske, energi og oksygen.</p>\n<p><b>Væske og ernæring</b> er påvirket. Hun har dårlig matlyst, spiser lite og har gått ned i vekt. Hun drikker bare ca. ett glass saft til måltidene og én kopp kaffe om dagen, som er langt under behovet. Med feber øker behovet ytterligere, så hun har høy risiko for dehydrering og underernæring.</p>\n<p><b>Eliminasjon</b> er påvirket. Hun er inkontinent for urin og avføring, det vil si at hun har ufrivillig lekkasje, og bruker bleie. Hun har svie og smerte ved vannlating og påvist urinveisinfeksjon med <i>E. coli</i>. Lite drikke og lite aktivitet gir også risiko for obstipasjon.</p>\n<p><b>Aktivitet</b> er påvirket. Hun er stiv, har nedsatt gangfunksjon, er avhengig av rullator og føler seg ustø. Den siste uka har hun vært mest sengeliggende. Det gir risiko for fall, tap av muskelkraft, kontrakturer og trykksår.</p>\n<p><b>Personlig hygiene</b> er påvirket. Smerter og stivhet gjør at hun ikke klarer å ivareta hygienen selv. Fukt fra urin og avføring irriterer huden og øker risikoen for hudskader og trykksår.</p>\n<p><b>Søvn og hvile</b> er påvirket. Hun sover dårlig med flere oppvåkninger og er ofte trøtt på dagtid. Tung pust, smerter, feber og inkontinens kan forstyrre søvnen ytterligere.</p>\n<p><b>Seksualitet</b> kan bli påvirket (risiko). Inkontinens, bleie og behov for hjelp til intimt stell kan svekke selvbildet, verdigheten og opplevelsen av å være kvinne. Hun er enke og kan savne nærhet.</p>",
    "check": [
-    "Alle ni behovene er nevnt med navn",
-    "Hvert behov er knyttet til konkrete opplysninger om Henny",
+    "Alle ni behovene er med (minst sju gir nivå 2)",
+    "Opplysningene fra caset står under riktig behov",
     "Skiller mellom «er påvirket» og «kan bli påvirket (risiko)»",
-    "Ser at røde hæler som ikke blekner, er tegn på trykksår",
-    "Ser risikoen for dehydrering ved feber og lite drikke"
+    "Røde hæler som ikke blekner, er trykksår, ikke blodpropp",
+    "Inkontinens er ufrivillig lekkasje",
+    "Feber og lite drikke gir høy risiko for dehydrering",
+    "Faguttrykk og hele setninger"
    ],
-   "ref": "Kristoffersen mfl. (2021) bind 2: personlig hygiene s. 110–142, respirasjon s. 148–185, sirkulasjon s. 192–226, temperatur s. 232–251, væske og ernæring s. 256–300, eliminasjon s. 310–378, aktivitet s. 384–417, søvn og hvile s. 426–449, seksualitet s. 516–547."
+   "ref": "Kristoffersen mfl. (2026) <i>Grunnleggende sykepleie</i> bind 2, 5. utg.: personlig hygiene s. 103–136, respirasjon s. 141–178, sirkulasjon s. 185–222, temperatur s. 227–246, væske og ernæring s. 249–296, eliminasjon s. 303–372, aktivitet s. 377–411, søvn og hvile s. 419–444, seksualitet s. 515–548.",
+   "guide": {
+    "levels": [
+     [
+      3,
+      "10 poeng",
+      "Alle ni behovene er beskrevet, med tydelig forklaring på hvordan de er eller kan bli påvirket. Gode eksempler fra caset står under riktig behov. Faguttrykk og hele setninger."
+     ],
+     [
+      2,
+      "6 poeng",
+      "Minst sju av ni behov er beskrevet. Noen beskrivelser kan være mangelfulle eller ujevne, men svaret viser forståelse. Hele setninger og noe faguttrykk."
+     ],
+     [
+      1,
+      "3 poeng",
+      "Flere mangler eller lite forståelse. Få behov, mangelfulle beskrivelser eller lite faguttrykk."
+     ],
+     [
+      0,
+      "0 poeng",
+      "Ubesvart, feil, svært mangelfullt eller svar på noe annet."
+     ]
+    ]
+   }
   },
   {
    "label": "2",
    "verb": "Beskriv og forklar",
    "weight": 15,
    "q": "Henny opplever dyspné (tung pust) og ønsker derfor å være i ro.<br><b>A) Beskriv</b> det grunnleggende behovet respirasjon.<br><b>B) Forklar</b> høyt ryggleie i seng som et aktuelt tiltak ved respirasjonsproblemer.<br>(Oppgaven teller 15 % av endelig karakter)",
-   "answer": "<p><b>A) Det grunnleggende behovet respirasjon</b></p><p>Respirasjon er kroppens behov for å ta opp oksygen (O₂) og kvitte seg med karbondioksid (CO₂). Cellene trenger oksygen for å lage energi, og CO₂ er et avfallsstoff som må ut.</p><p>Respirasjonen forutsetter frie luftveier og flere ledd som virker sammen. <b>Ventilasjon</b> er at luft strømmer inn og ut av lungene. Ved innånding trekker diafragma og musklene mellom ribbeina seg sammen, slik at brysthulen utvides og luft trekkes inn. <b>Gassutveksling</b> skjer i alveolene, der O₂ diffunderer over i blodet og CO₂ diffunderer ut i lufta. Deretter <b>transporterer blodet</b> O₂ til cellene og CO₂ tilbake til lungene. Pusten styres av respirasjonssenteret i hjernestammen, og CO₂-nivået i blodet er den viktigste drivkraften.</p><p>Hos voksne er normal respirasjonsfrekvens ca. 12–20 per minutt og normal SpO₂ 95–100 %. Sykepleieren vurderer også dybde, rytme, lyder, hudfarge, bruk av hjelpemuskler og hvordan pasienten selv opplever pusten.</p><p>Henny har en frekvens på 19, som er normal, men SpO₂ på 94 % er litt lav. Dyspné er en subjektiv opplevelse av tung pust. Henny kan derfor være plaget selv om frekvensen er normal, og det forklarer hvorfor hun ønsker å være i ro.</p><p><b>B) Høyt ryggleie som tiltak</b></p><p><b>Hva:</b> Høyt ryggleie vil si at pasienten sitter i senga med hodeenden hevet ca. 45–60 grader.</p><p><b>Hvordan:</b> Sykepleieren forklarer Henny hva som skal skje, og spør hva som er behagelig. Hodeenden heves, senga får en knekk ved knærne så hun ikke sklir ned, og armene støttes med puter. Sykepleieren vurderer frekvens, SpO₂ og Hennys egen opplevelse før og etter.</p><p><b>Hvorfor:</b> I flatt ryggleie presser bukorganene mot diafragma, og lungene får mindre plass. Når Henny sitter høyt, synker bukorganene ned. Diafragma beveger seg lettere, lungene utvider seg bedre, og ventilasjonen og gassutvekslingen kan bli bedre. Støtte under armene avlaster skuldrene og gjør pustearbeidet lettere. Hun kan da oppleve mindre tung pust og bruke mindre krefter.</p><p>Høyt ryggleie øker trykket og skjærkreftene over setet og korsbeinet. Hælene til Henny er allerede røde, så de må ligge fritt, og hun må få hjelp til å skifte stilling.</p>",
+   "answer": "<p><b>A) Det grunnleggende behovet respirasjon</b></p>\n<p>Respirasjon er kroppens behov for å tilføre oksygen (O₂) og ventilere ut karbondioksid (CO₂). Cellene trenger oksygen for å lage energi, og CO₂ er et avfallsstoff som må ut av kroppen. Gassutvekslingen skjer i lungene, i alveolene.</p>\n<p>Respirasjonen skjer gjennom tre prosesser. <b>Ventilasjon</b> er at luft strømmer inn og ut av lungene. Ved innånding trekker diafragma og musklene mellom ribbeina seg sammen, slik at brysthulen utvides og luft trekkes inn. <b>Diffusjon</b> er at O₂ går fra alveolene over i blodet, og CO₂ går motsatt vei. <b>Perfusjon</b> er blodgjennomstrømningen i lungene, som frakter O₂ videre til cellene og CO₂ tilbake. Frie luftveier er en forutsetning for alt dette. Pusten styres av respirasjonssenteret i hjernestammen.</p>\n<p>Normal respirasjonsfrekvens hos voksne er 12–20 per minutt, og normal SpO₂ er rundt 97 %. Sykepleieren vurderer også dybde, rytme, lyder, hudfarge, bruk av hjelpemuskulatur og hvordan pasienten selv opplever pusten. Henny har en frekvens på 19, men SpO₂ på 94 % er lav, og hun har moderat dyspné. Dyspné er en subjektiv opplevelse, så hun kan være plaget selv om frekvensen er normal.</p>\n<p><b>B) Høyt ryggleie som tiltak</b></p>\n<p><b>Hva:</b> Høyt ryggleie vil si at Henny sitter i senga med hodeenden godt hevet, for eksempel ca. 45–60 grader, med støtte for ryggen og armene.</p>\n<p><b>Hvordan:</b> Sykepleieren forklarer hva som skal skje og spør hva som er behagelig. Hodeenden heves, senga får en knekk ved knærne så hun ikke sklir ned, og armene støttes med puter. Sykepleieren observerer respirasjonsfrekvens, SpO₂ og Hennys egen opplevelse før og etter.</p>\n<p><b>Hvorfor:</b></p><ul>\n<li>I flatt ryggleie presser bukorganene mot diafragma. I høyt ryggleie synker bukorganene ned, trykket mot diafragma blir mindre, og lungene får plass til å utvide seg.</li>\n<li>Oppreist stilling gir best ventilasjon av alle lungeavsnitt, særlig de nedre delene, der mest av gassutvekslingen skjer. Flatt ryggleie gir lavest gassutveksling. For Henny kan det bety bedre SpO₂ og mindre dyspné.</li>\n<li>Høyt ryggleie gjør det lettere å hoste opp og mobilisere sekret.</li>\n<li>Når armene støttes, trenger hun mindre hjelpemuskulatur for å puste og bruker mindre krefter.</li>\n<li>Flatt sengeleie reduserer brystkassens bevegelighet og kan gi atelektase, altså sammenfalt lungevev. Høyt ryggleie motvirker dette, noe som er viktig når Henny er mest sengeliggende.</li></ul>\n<p>Høyt ryggleie øker trykket og skjærkreftene over setet. Fordi Henny har røde hæler, må hælene ligge fritt, og hun må få hjelp til å skifte stilling.</p>",
    "check": [
-    "A: Forklarer behovet for O₂ inn og CO₂ ut",
-    "A: Har med ventilasjon og gassutveksling",
+    "A: O₂ inn og CO₂ ut, gassutveksling i alveolene",
+    "A: Ventilasjon, diffusjon og perfusjon, og frie luftveier",
+    "A: Normalverdier (RF 12–20, SpO₂ ca. 97 %)",
     "B: Forklarer hva, hvordan og hvorfor",
-    "B: Diafragma får bedre plass når bukorganene synker ned",
-    "Bruker opplysninger om Henny",
-    "Holder seg til respirasjon"
+    "B: Mindre trykk mot diafragma, og lungene kan utvide seg",
+    "B: Best ventilasjon av nedre lungeavsnitt, flatt gir lavest",
+    "B: Sekretmobilisering, mindre bruk av hjelpemuskler og motvirker atelektase",
+    "Knyttet til Henny"
    ],
-   "ref": "Kristoffersen mfl. (2021) bind 2: respirasjon s. 148–185, observasjoner s. 151–162."
+   "ref": "Kristoffersen mfl. (2026) <i>Grunnleggende sykepleie</i> bind 2, 5. utg.: kap. 13 respirasjon (s. 142, 145, 146, 155–157, 166, 169) og kap. 18 aktivitet (s. 397).",
+   "guide": {
+    "note": "A og B vurderes samlet.",
+    "levels": [
+     [
+      3,
+      "15 poeng",
+      "Beskriver respirasjon (A) og forklarer hva, hvordan og hvorfor høyt ryggleie hjelper ved respirasjonsproblemer (B) på et høyt nivå. Selvstendig, med faguttrykk og svært god forståelse av pensum."
+     ],
+     [
+      2,
+      "8 poeng",
+      "Beskrivelsen av respirasjon kan ha noen mangler. Forklaringen av høyt ryggleie er på middels nivå, med noen mangelfulle forklaringer."
+     ],
+     [
+      1,
+      "4 poeng",
+      "Beskriver ikke, eller i liten grad, respirasjon. Lav forståelse av hvorfor høyt ryggleie virker. Ofte preget av stikkord i stedet for hele beskrivelser."
+     ],
+     [
+      0,
+      "0 poeng",
+      "Ubesvart, svært mangelfullt, feil eller svar på noe annet."
+     ]
+    ],
+    "points": [
+     "A: Respirasjon tilfører oksygen og ventilerer ut CO₂. Gassutvekslingen skjer i alveolene (s. 142).",
+     "A: Respirasjon skjer ved ventilasjon, diffusjon og perfusjon. Frie luftveier er en forutsetning (s. 142, 145).",
+     "A: Normalverdier: RF 12–20 hos voksne, SpO₂ 97 % (s. 146, 155).",
+     "B: Mindre trykk mot diafragma og bukorganer gir lungene plass til å utvide seg (s. 169).",
+     "B: Oppreist eller høyt ryggleie gir best ventilasjon av alle lungeavsnitt, særlig de nedre, der mest gassutveksling skjer. Flatt ryggleie gir lavest gassutveksling (s. 156–157).",
+     "B: Høyt ryggleie øker sekretmobiliseringen (s. 166).",
+     "B: Med støtte brukes mindre hjelpemuskulatur (s. 169).",
+     "B: Flatt sengeleie reduserer brystkassens bevegelighet og kan gi atelektase. Høyt ryggleie motvirker dette (s. 397)."
+    ]
+   }
   },
   {
    "label": "3",
    "verb": "Formuler",
    "weight": 10,
    "q": "<b>Formuler</b> to risikodiagnoser og to problemdiagnoser (4 totalt) knyttet til forskjellige fysiologiske grunnleggende behov hos pasienten i caset (Henny).<br><b>NB!</b> Sykepleiediagnosene skal ha minimum to ledd og skrives i hele setninger.<br>(Oppgaven teller 10 % av endelig karakter)",
-   "answer": "<p><b>Problemdiagnoser</b></p><p><b>1. Eliminasjon (P):</b> Henny har svie og smerte ved vannlating relatert til urinveisinfeksjon med <i>E. coli</i>.</p><p><b>2. Personlig hygiene (P):</b> Henny klarer ikke å stelle seg selv relatert til smerter og stivhet i kroppen.</p><p><b>Risikodiagnoser</b></p><p><b>3. Væske og ernæring (R):</b> Henny har risiko for dehydrering relatert til lavt væskeinntak og feber.</p><p><b>4. Aktivitet (R):</b> Henny har risiko for fall relatert til nedsatt gangfunksjon og at hun er ustø når hun går alene.</p><p><i>Hvorfor de er riktig bygd opp:</i> Hver diagnose har to ledd, problem eller risiko og årsak, er skrevet som en hel setning, og hører til et eget behov. Ved risikodiagnosene har problemet ikke oppstått ennå. Urinveisinfeksjon er derfor ikke en risiko hos Henny, for den har hun allerede.</p>",
+   "answer": "<p><b>Problemdiagnoser</b> (noe Henny opplever nå: problem, årsak og eventuelt konsekvens)</p>\n<p>1. <b>Eliminasjon:</b> Henny har svie og smerte ved vannlating relatert til urinveisinfeksjon med <i>E. coli</i>.</p>\n<p>2. <b>Respirasjon:</b> Henny har tung pust (dyspné) relatert til lite aktivitet og mye sengeleie, som fører til at hun helst vil ligge i ro.</p>\n<p><b>Risikodiagnoser</b> (en fare sykepleieren ser: risiko for hva, og årsak)</p>\n<p>3. <b>Væske og ernæring:</b> Henny har risiko for dehydrering relatert til lavt væskeinntak og feber.</p>\n<p>4. <b>Sirkulasjon og hud:</b> Henny har risiko for utvikling av trykksår relatert til at hun er sengeliggende, inkontinent og spiser lite.</p>\n<p><b>Hvorfor de er riktig bygd opp:</b> Hver diagnose har minst to ledd, problem eller risiko og årsak, og er skrevet som en hel setning. Diagnose 2 har også et tredje ledd, konsekvensen. Problemdiagnosene beskriver noe Henny allerede opplever. Risikodiagnosene beskriver noe som kan skje hvis ingenting gjøres. Urinveisinfeksjonen er derfor et problem, ikke en risiko, for den har hun allerede.</p>\n<p>Hælene hennes har trykksår kategori 1. Diagnose 4 kan derfor også skrives som en problemdiagnose for hælene, mens risikoen gjelder nye trykksår andre steder. Etter sensormøtet ble det godtatt at flere diagnoser gjelder samme behov.</p>",
    "check": [
     "To problemdiagnoser og to risikodiagnoser",
-    "Fire forskjellige grunnleggende behov",
-    "Minst to ledd med «relatert til»",
-    "Hele setninger",
-    "Årsaken er hentet fra caset",
-    "Risikodiagnosene gjelder noe som ikke har oppstått ennå"
+    "Minst to ledd: problem eller risiko, og årsak",
+    "Hele setninger med faguttrykk",
+    "Problem = noe Henny opplever nå; risiko = en fare sykepleieren ser",
+    "Årsakene er hentet fra caset",
+    "Gjerne forskjellige behov, men samme behov godtas"
    ],
-   "ref": "Kristoffersen mfl. (2021) bind 2, kap. 10: sykepleiediagnose s. 69–77."
+   "ref": "Heggdal (2006) <i>Sykepleiedokumentasjon</i> kap. 6; Kristoffersen mfl. (2026) <i>Grunnleggende sykepleie</i> bind 2, 5. utg. kap. 10.",
+   "guide": {
+    "note": "Det er ikke krav om forkortelsene P/R og E. En problemdiagnose kan ha to til tre ledd: symptom eller reaksjon, årsak og eventuelt konsekvens. En risikodiagnose har som regel to ledd: risiko for hva, og årsaken. Etter sensormøtet 2.12 godtas det at flere diagnoser gjelder samme behov.",
+    "levels": [
+     [
+      3,
+      "10 poeng",
+      "Fire relevante diagnoser med tydelig skille mellom problem og risiko, knyttet til ulike behov og relevante for caset. Hele setninger, minst to ledd og faguttrykk."
+     ],
+     [
+      2,
+      "6 poeng",
+      "Minst tre relevante diagnoser, og skillet mellom problem og risiko er forstått. Kan være utydelige, mangle sammenheng mellom problem og årsak, eller ikke gjelde ulike behov. Minst to ledd."
+     ],
+     [
+      1,
+      "3 poeng",
+      "Lite forståelse av hvordan diagnoser formuleres, uklart skille mellom problem og risiko, lite sykepleiefokus eller lite faguttrykk."
+     ],
+     [
+      0,
+      "0 poeng",
+      "Ubesvart, feil eller svar på noe annet."
+     ]
+    ]
+   }
   },
   {
    "label": "4",
    "verb": "Gjør rede for",
    "weight": 20,
    "q": "Ta utgangspunkt i pasienten i caset (Henny).<br><b>Gjør rede for</b> tre (3) sykepleietiltak for å forebygge utvikling av trykksår.<br>Ta hensyn til Hennys ressurser og autonomi i valg av sykepleietiltak.<br>(Oppgaven teller 20 % av endelig karakter)",
-   "answer": "<p>Henny er særlig utsatt fordi hun er mest sengeliggende, spiser og drikker lite, er inkontinent og har ødemer. Rødhet på hælene som ikke blekner, tyder på trykksår kategori 1. Tiltakene skal derfor hindre at hælene blir verre, og at det oppstår trykksår andre steder. Ressursene hennes er at hun er klar og orientert, kan si hva som gjør vondt, kan gå med rullator og har en familie som ofte er på besøk.</p><p><b>1. Avlaste hælene og skifte stilling</b></p><p>Sykepleieren legger en pute under leggene med en gang, slik at hælene ligger helt fritt fra madrassen. Henny får trykkfordelende madrass. Sammen lager de en plan for stillingsendring, for eksempel hver 2.–3. time, også om natten. Hyppigheten tilpasses huden og hvordan hun har det. De veksler mellom rygg og 30 graders sideleie, og hun løftes eller flyttes med glidelaken i stedet for å dras.</p><p><i>Begrunnelse:</i> Trykksår oppstår når vev klemmes mellom bein og underlag, slik at blodtilførselen stanser. Avlastning og stillingsendring gir blodet tilgang til vevet igjen. Glidelaken reduserer friksjon og skjærkrefter.</p><p><i>Ressurser og autonomi:</i> Henny kan selv si hvilke stillinger som er best for pusten og smertene, og hun hjelper til så mye hun klarer. Hun får vite hvorfor det er viktig, og er med på å bestemme tidspunktene, slik at søvnen forstyrres minst mulig.</p><p><b>2. Observere huden og beskytte den mot fukt</b></p><p>Sykepleieren ser på huden minst én gang daglig og ved hvert stell, særlig hælene, korsbeinet og hoftene. Hun trykker lett på røde områder for å se om de blekner, og dokumenterer funnene. Bleien kontrolleres jevnlig og skiftes raskt når den er våt eller skitten. Huden vaskes skånsomt, klappes tørr og beskyttes med barrierekrem. Røde områder skal ikke masseres.</p><p><i>Begrunnelse:</i> Urin og avføring gjør huden fuktig og irritert, og da tåler den mindre trykk og friksjon. Daglig kontroll gjør at forandringer oppdages tidlig, slik at tiltakene kan endres i tide.</p><p><i>Ressurser og autonomi:</i> Henny kan si fra om smerte, svie eller våt bleie. Hun vasker det hun klarer selv, og sykepleieren spør om lov og skjermer henne under intimt stell.</p><p><b>3. Sikre nok næring og væske</b></p><p>Sykepleieren kartlegger ernæringen og hva Henny liker. Hun får små, energi- og proteinrike måltider og mellommåltider, og tilbys drikke jevnlig gjennom dagen. Mat- og drikkeinntaket føres, og hun veies regelmessig.</p><p><i>Begrunnelse:</i> Huden trenger protein, energi og væske for å holde seg hel og reparere seg. Henny har dårlig matlyst, har gått ned i vekt og har feber, som øker behovet.</p><p><i>Ressurser og autonomi:</i> Henny velger selv mat, drikke og hvor hun vil spise. Hvis hun ønsker det, kan familien ta med noe hun liker og holde henne med selskap under måltidet.</p><p><b>Evaluering:</b> Sykepleieren vurderer daglig om rødheten på hælene går tilbake, om det kommer nye røde områder, og om Henny synes planen fungerer.</p><p><i>Et annet relevant tiltak er tilpasset mobilisering,</i> for eksempel korte økter opp i stol når feberen og pusten tillater det, og når Henny selv orker.</p>",
+   "answer": "<p>Henny er særlig utsatt for trykksår. Hun er mest sengeliggende, spiser og drikker lite, er inkontinent og har ødemer. Hælene har rødhet som ikke blekner, altså trykksår kategori 1. Sykepleieren gjør derfor først en strukturert vurdering av trykksårrisikoen og undersøker huden. Ressursene hennes er at hun er klar og orientert, kan si fra om smerter og ubehag, kan gå litt med rullator og har en familie som ofte er på besøk.</p>\n<p><b>Autonomi:</b> Etter pasient- og brukerrettighetsloven har Henny rett til medvirkning (§ 3-1) og informasjon (§ 3-2), og helsehjelp skal som hovedregel gis med samtykke (§ 4-1). Sykepleieren forklarer derfor hvorfor tiltakene er viktige, og planlegger dem sammen med Henny.</p>\n<p><b>1. Trykkavlastning og stillingsendring</b></p>\n<p><b>Hva og hvordan:</b> Henny får en trykkfordelende madrass, og en pute under leggene, slik at hælene ligger helt fritt. Sammen lager de en plan for stillingsendring, for eksempel hver 2.–3. time, også om natten. Hyppigheten tilpasses huden og hvordan hun har det. De veksler mellom rygg og 30 graders sideleie, og hun flyttes med glidelaken i stedet for å dras.</p>\n<p><b>Hvorfor:</b> Trykksår oppstår når vev klemmes mellom bein og underlag, slik at blodtilførselen stanser. Trykkfordelende underlag og stillingsendring gir blodet tilgang til vevet igjen. Glidelaken reduserer friksjon og skjærkrefter.</p>\n<p><b>Ressurser og autonomi:</b> Henny sier selv hvilke stillinger som er best for pusten og smertene, og hjelper til så mye hun klarer. Hun er med på å bestemme tidspunktene, slik at søvnen forstyrres minst mulig.</p>\n<p><b>2. Regelmessig hudobservasjon og beskyttelse mot fukt</b></p>\n<p><b>Hva og hvordan:</b> Sykepleieren undersøker huden minst daglig og ved hvert stell, særlig hæler, korsbein og hofter. Hun trykker lett på røde områder for å se om de blekner, og dokumenterer funnene. Bleien skiftes raskt når den er våt eller skitten, huden vaskes skånsomt, klappes tørr og beskyttes med barrierekrem. Røde områder masseres ikke.</p>\n<p><b>Hvorfor:</b> Urin og avføring gjør huden fuktig, og da tåler den mindre trykk og friksjon. Regelmessig kontroll gjør at forandringer oppdages tidlig, slik at tiltakene kan endres i tide.</p>\n<p><b>Ressurser og autonomi:</b> Henny kan si fra om svie, smerte eller våt bleie. Hun vasker det hun klarer selv, og sykepleieren spør om lov og skjermer henne under intimt stell.</p>\n<p><b>3. Kartlegge og bedre ernæringen, og involvere familien</b></p>\n<p><b>Hva og hvordan:</b> Sykepleieren kartlegger ernæringsstatus og hva Henny liker. Hun får små, energi- og proteinrike måltider og mellommåltider, og tilbys drikke jevnlig gjennom dagen. Inntaket føres, og hun veies regelmessig. Familien får informasjon om trykksårrisikoen og hvordan de kan hjelpe.</p>\n<p><b>Hvorfor:</b> Huden trenger protein, energi og væske for å holde seg hel og reparere seg. Henny har dårlig matlyst, har gått ned i vekt og har feber, som øker behovet. Pensum anbefaler å kartlegge ernæringen og involvere pasient og pårørende hos alle risikopasienter.</p>\n<p><b>Ressurser og autonomi:</b> Henny velger selv mat og drikke. Familien kan ta med noe hun liker, holde henne med selskap under måltidene og hjelpe henne å skifte stilling når de er der.</p>\n<p><b>Evaluering:</b> Sykepleieren vurderer daglig om rødheten på hælene går tilbake, om det kommer nye røde områder, og om Henny synes planen fungerer. Når feberen og pusten tillater det, kan hun mobiliseres kort opp i stol med rullator.</p>",
    "check": [
-    "Avlaster hælene, siden de allerede er røde",
-    "Har med stillingsendring og trykkfordeling",
-    "Tre tydelige tiltak med faglig begrunnelse",
-    "Tiltakene er knyttet til inkontinens, lite mat og sengeleie",
-    "Bruker Hennys ressurser",
-    "Viser hvordan hun får bestemme selv"
+    "Tre tiltak som er beskrevet, forklart og begrunnet",
+    "Trykkfordelende underlag og hælene fritt",
+    "Stillingsendring og/eller aktivitet",
+    "Regelmessig hudobservasjon",
+    "Ernæring kartlegges",
+    "Pasient og pårørende involveres",
+    "Ressurser og autonomi: medvirkning, informasjon og samtykke",
+    "Konkret tilpasset Henny"
    ],
-   "ref": "Kristoffersen mfl. (2021) bind 2: trykksår s. 205–207, 400 og 403, tiltak s. 80–82, pasientens ressurser s. 55, 70 og 71, personlig hygiene s. 110–142."
+   "ref": "Kristoffersen mfl. (2026) <i>Grunnleggende sykepleie</i> bind 2, 5. utg. kap. 14: forebygging av trykksår s. 212–215, underlag s. 215–216, stillingsendring og mobilisering s. 216–218, sår s. 218–220. Bind 1 kap. 2: egenaktivitet og ressurser s. 48, autonomi s. 50. Pasient- og brukerrettighetsloven §§ 3-1, 3-2 og 4-1.",
+   "guide": {
+    "levels": [
+     [
+      3,
+      "20 poeng",
+      "Tre relevante tiltak som er beskrevet, forklart og begrunnet. Hvert tiltak er konkret tilpasset Henny og faglig begrunnet, og svaret tar hensyn til ressurser og autonomi. Selvstendig, med faguttrykk."
+     ],
+     [
+      2,
+      "14 poeng",
+      "Minst to godt redegjorte tiltak, eller tre med noen mangler. Tilpasningen til Henny varierer. Noe hensyn til ressurser og autonomi, og noe begrunnelse."
+     ],
+     [
+      1,
+      "8 poeng",
+      "Få, lite relevante eller overfladiske tiltak, lite tilpasset Henny og svakt faglig forankret. Lite hensyn til ressurser og autonomi."
+     ],
+     [
+      0,
+      "0 poeng",
+      "Ubesvart, feil, svært mangelfullt eller svar på noe annet."
+     ]
+    ],
+    "points": [
+     "Vurder trykksårrisiko ved første møte med pasienten (s. 215).",
+     "Sikre trykkfordelende utstyr og underlag for alle risikopasienter.",
+     "Undersøk huden regelmessig.",
+     "Sikre stillingsendring og/eller aktivitet.",
+     "Kartlegg og vurder ernæringsstatus.",
+     "Involver pasient og pårørende i planlegging og gjennomføring.",
+     "Informer om trykksårrisiko ved henvisning, utskrivning og overflytting.",
+     "Autonomi: pasient- og brukerrettighetsloven § 3-1 medvirkning, § 3-2 informasjon og § 4-1 samtykke.",
+     "Bind 1 kap. 2: stimulere egenaktivitet og ressurser (s. 48), samhandling (s. 49–53) og autonomiprinsippet (s. 50)."
+    ]
+   }
   },
   {
    "label": "5",
    "verb": "Forklar",
    "weight": 15,
    "q": "<b>Forklar</b> leddene i smittekjeden.<br>Bruk eksempel fra pasienten i caset (Henny) i forklaringen av hvert ledd.<br>(Oppgaven teller 15 % av endelig karakter)",
-   "answer": "<p>Smittekjeden viser hvordan smitte overføres, og har seks ledd. Hvis ett ledd brytes, stanser smitten. Hos Henny er smitten mest sannsynlig <b>endogen</b>, altså at bakterien kommer fra hennes egen tarmflora.</p><p><b>1. Smittestoff</b> er mikroben som gir infeksjonen, for eksempel en bakterie, et virus eller en sopp. Hos Henny er det bakterien <i>E. coli</i>, som ble påvist ved dyrkning av urinprøven.</p><p><b>2. Smittekilde</b> er stedet der mikroben lever og formerer seg. Hos Henny er det mest sannsynlig hennes egen tarm, der <i>E. coli</i> er en del av normalfloraen og vanligvis ikke gir sykdom.</p><p><b>3. Smitteutgang</b> er veien smittestoffet tar ut fra kilden. Hos Henny er det endetarmsåpningen, gjennom avføringen. Hun er inkontinent for avføring, så bakteriene kan lett komme ut på huden og i bleien.</p><p><b>4. Smittemåte</b> er måten smittestoffet overføres på. Her er det kontaktsmitte: Bakterier fra avføringen flyttes fra området rundt endetarmen til urinrørsåpningen, for eksempel via bleien eller ved nedentilvask bakfra og forover. De kan også overføres med hendene til personalet.</p><p><b>5. Smitteinngang</b> er stedet der smittestoffet kommer inn i kroppen. Hos Henny er det urinrørsåpningen, og bakteriene vandrer videre opp gjennom urinrøret til blæren. Kvinner har kort urinrør, og åpningen ligger nær endetarmen.</p><p><b>6. Smittemottaker</b> er den som kan bli syk. Henny er mottakelig fordi hun er 88 år, spiser og drikker lite, er lite i aktivitet og er inkontinent. Lite drikke gjør også at urinveiene skylles dårligere.</p><p><b>Bryte kjeden:</b> Personalet utfører håndhygiene og bruker hansker ved stell, vasker forfra og bakover, og skifter bleie raskt etter avføring. Dette bryter smittemåten. Nok drikke og næring styrker Henny som smittemottaker.</p>",
+   "answer": "<p>Smittekjeden viser hvordan smitte overføres fra en smittekilde til en ny smittemottaker. Hvis ett ledd brytes, stanser smitten. Hos Henny er smitten mest sannsynlig endogen, altså fra hennes egen normalflora.</p>\n<p><b>1. Smittekilde</b> er der smittestoffet kommer fra. Det kan være mennesker, dyr, mat, drikkevann eller naturen. Hos Henny er smittekilden et menneske, Henny selv: <i>E. coli</i> lever naturlig i tykktarmen hennes som en del av normalfloraen.</p>\n<p><b>2. Utgangsport</b> er veien mikroben forlater smittekilden, for eksempel gjennom urin, avføring, spytt eller blod. Hos Henny kommer <i>E. coli</i> ut med avføringen. Hun er inkontinent for avføring og bruker bleie, så bakteriene kommer lett ut på huden rundt endetarmen og urinrøret.</p>\n<p><b>3. Smittestoff</b> er mikroben som gir infeksjonen: bakterier, virus, sopp, parasitter eller prioner. Hos Henny er det bakterien <i>E. coli</i>, påvist ved dyrkning av urinprøven.</p>\n<p><b>4. Smittevei</b> er hvordan smittestoffet forflytter seg fra kilden til mottakeren, enten ved direkte eller indirekte overføring. <i>E. coli</i> er den vanligste årsaken til urinveisinfeksjon. Hos Henny har bakterien gått fra endetarmsåpningen til urinrøret ved kontakt, for eksempel via bleien, hudfolder eller nedentilvask bakfra og forover, og så videre opp til blæren.</p>\n<p><b>5. Inngangsport</b> er stedet der mikroben kommer inn og finner celler den kan invadere. Hos Henny er inngangsporten urinrøret, og derfra blæren. Kvinner har kort urinrør, og åpningen ligger nær endetarmen.</p>\n<p><b>6. Smittemottaker</b> er den som blir smittet. Det forutsetter at personen ikke er immun. Henny er en mottakelig smittemottaker fordi hun er 88 år, spiser og drikker lite, er lite aktiv og er inkontinent. Lite drikke gjør også at urinveiene skylles dårligere.</p>\n<p><b>Bryte kjeden:</b> Rask skift av bleie etter avføring, nedentilvask forfra og bakover, håndhygiene og hansker ved stell bryter smitteveien. Nok drikke og næring styrker Henny som smittemottaker.</p>",
    "check": [
-    "Alle seks leddene er med, i riktig rekkefølge",
-    "Hvert ledd er både forklart og knyttet til Henny",
-    "Smittestoffet er E. coli",
-    "Smitten er mest sannsynlig endogen, fra egen tarm",
-    "Kontaktsmitte, ikke dråpesmitte",
-    "Inngangen er urinrøret"
+    "Alle leddene er med: smittekilde, utgangsport, smittestoff, smittevei, inngangsport og smittemottaker",
+    "Hvert ledd er forklart (hva, hvordan, hvorfor) og knyttet til Henny",
+    "Smittekilden er Henny selv, med E. coli i egen tarm (endogen smitte)",
+    "Utgangsporten er avføringen, og inkontinensen er med",
+    "Smitteveien går fra endetarmen til urinrøret, ikke dråpesmitte",
+    "Inngangsporten er urinrøret og blæren",
+    "Smittekjeden fra Akselsen (2023) godtas også"
    ],
-   "ref": "Smittevernboka og mikrobiologi (smittekjeden og endogen smitte)."
+   "ref": "Tjade (2021) <i>Medisinsk mikrobiologi og infeksjonssykdommer</i> kap. 2: smittekjeden s. 23, smittekilde s. 24, utgangsport s. 25, smittestoff s. 29, inngangsport s. 30 og 38, smitteveier s. 31, smittemottaker s. 37. <i>E. coli</i> s. 173–175.",
+   "guide": {
+    "note": "Smittekjeden slik den beskrives i Akselsen (2023) skal også godtas.",
+    "levels": [
+     [
+      3,
+      "15 poeng",
+      "Forklarer svært godt (hva, hvordan, hvorfor) alle leddene i smittekjeden med eksempler fra Henny. Selvstendig, med faguttrykk."
+     ],
+     [
+      2,
+      "8 poeng",
+      "Forklarer leddene, men med noen mangler. Eksempler fra caset brukes i noen grad."
+     ],
+     [
+      1,
+      "4 poeng",
+      "Mangelfulle forklaringer, eller noen ledd er ikke forklart. Lite eller ingen eksempler fra caset."
+     ],
+     [
+      0,
+      "0 poeng",
+      "Ubesvart, feil, mangelfullt eller svar på noe annet."
+     ]
+    ],
+    "points": [
+     "Smittekilde: mennesker, dyr, mat, drikkevann eller naturen. Her er kilden et menneske, Henny.",
+     "Utgangsport: for eksempel urin, avføring, spytt eller blod. Her er det <i>E. coli</i> i avføringen. Henny er inkontinent og bruker bleie.",
+     "Smittestoff: bakterier, virus, sopp, parasitter eller prioner. Her bakterien <i>E. coli</i>.",
+     "Smittevei: direkte eller indirekte overføring. <i>E. coli</i> hører til normalfloraen i tykktarmen og er den vanligste årsaken til urinveisinfeksjon. Bakterien kommer fra endetarmsåpningen og infiserer først urinrøret, så blæren.",
+     "Smittemottaker: forutsetter at personen ikke er immun.",
+     "Inngangsport: mikroben må finne celler den kan invadere. Her urinrøret og blæren."
+    ]
+   }
   },
   {
    "label": "6",
    "verb": "Gjør rede for",
    "weight": 20,
    "q": "Henny har de siste dagene hatt feber og er sengeliggende.<br><b>Gjør rede for</b> tre (3) relevante sykepleietiltak for å lindre ubehag relatert til forhøyet kroppstemperatur.<br>Ta hensyn til Hennys ressurser i valg av sykepleietiltak.<br>(Oppgaven teller 20 % av endelig karakter)",
-   "answer": "<p>Henny har rektal temperatur på 39,1 °C, er mest sengeliggende og drikker lite. Ressursene hennes er at hun er klar og orientert, kan fortelle om hun fryser, svetter eller er tørst, og kan delta i deler av stellet. Hun har nedsatt syn og hørsel, så sykepleieren snakker tydelig, står der Henny ser henne, og passer på at briller og høreapparat er på hvis hun bruker det.</p><p><b>1. Tilpasse klær, sengetøy og romtemperatur</b></p><p>Sykepleieren spør Henny jevnlig om hun fryser eller er varm. Når hun fryser og temperaturen stiger, får hun ekstra teppe og skal ikke kjøles ned. Når hun er varm, får hun lett nattøy og tynt laken, rommet luftes uten trekk, og hun kan få en kjølig klut på panna. Vått nattøy og sengetøy skiftes med en gang.</p><p><i>Begrunnelse:</i> Ved stigende feber er «termostaten» i hypothalamus stilt høyere enn kroppstemperaturen. Nedkjøling gir da skjelving, mer varmeproduksjon og mer ubehag. Når temperaturen er høy eller på vei ned, hjelper lette klær kroppen med å kvitte seg med varme. Tørt tøy er behagelig og skåner huden.</p><p><i>Ressurser:</i> Henny kan selv si hva som er behagelig, og bestemme hvor mye hun vil ha på seg.</p><p><b>2. Tilby drikke ofte</b></p><p>Sykepleieren tilbyr små mengder drikke hver time når Henny er våken, for eksempel kald saft, som hun allerede drikker. Glasset settes innen rekkevidde, og hun sitter oppreist når hun drikker. Inntaket føres på en drikkeliste hver dag, og sykepleieren følger med på tørr munn, mørk urin og forvirring. Lege kontaktes hvis hun ikke får i seg nok.</p><p><i>Begrunnelse:</i> Feber øker væsketapet gjennom svette og raskere pust. Henny drikker lite fra før, og eldre har ofte svakere tørstefølelse, så hun har høy risiko for dehydrering. Kald drikke lindrer også tørste og munntørrhet.</p><p><i>Ressurser:</i> Henny velger hva hun vil drikke og kan ta glasset selv. Familien kan tilby drikke når de er på besøk.</p><p><b>3. Hjelpe med kroppsvask og munnstell</b></p><p>Når Henny er varm eller har svettet, tilbyr sykepleieren en skånsom vask i senga med lunkent vann og hjelp til munnstell. Stellet deles opp med pauser fordi hun blir tungpustet, og huden klappes tørr. Etterpå får hun ro, dempet lys og tid til å hvile.</p><p><i>Begrunnelse:</i> Svette og tørr munn er ubehagelig. Vask og munnstell gir velvære og holder hud og slimhinner rene. Hvile sparer krefter, for feber øker stoffskiftet og behovet for oksygen.</p><p><i>Ressurser:</i> Henny vasker ansikt og hender og pusser tennene selv hvis hun orker. Hun bestemmer når hun vil stelle seg.</p><p><b>Oppfølging:</b> Sykepleieren måler temperatur, puls, respirasjon, blodtrykk og SpO₂ jevnlig, og gir febernedsettende hvis legen har forordnet det. Hun spør Henny om tiltakene hjelper, og kontakter lege hvis hun blir verre eller forvirret.</p>",
+   "answer": "<p>Henny har rektal temperatur på 39,1 °C, er mest sengeliggende og drikker lite. Ressursene hennes er at hun er klar og orientert, kan fortelle om hun fryser, svetter eller er tørst, og kan delta i deler av stellet. Hun har nedsatt syn og hørsel, så sykepleieren snakker tydelig og står der Henny ser henne.</p>\n<p><b>1. Observere, måle og dokumentere</b></p>\n<p><b>Hva og hvordan:</b> Sykepleieren måler og dokumenterer temperaturen og målestedet til faste tider, sammen med respirasjon, puls, blodtrykk, SpO₂, kapillærfylning, hud og allmenntilstand. Hun følger også med på infeksjonsparametre som blodprøvesvar og dyrkningssvar, og om antibiotikaen ser ut til å virke. Febernedsettende gis hvis legen har forordnet det.</p>\n<p><b>Hvorfor:</b> Feber øker stoffskiftet og belaster hjerte og lunger. Henny har allerede lav SpO₂ og dyspné. Jevnlige målinger viser om hun blir bedre eller dårligere, slik at lege kan kontaktes tidlig. Det samme gjelder om hun blir forvirret.</p>\n<p><b>Ressurser:</b> Henny kan selv fortelle hvordan hun har det, og det dokumenteres sammen med målingene.</p>\n<p><b>2. Tilpasse klær, sengetøy og romtemperatur etter hvordan hun føler seg</b></p>\n<p><b>Hva og hvordan:</b> Sykepleieren spør Henny jevnlig om hun fryser eller er varm. Når hun fryser og temperaturen stiger, får hun ekstra teppe og kjøles ikke ned. Når hun er varm, får hun lett nattøy og tynt laken, og rommet luftes uten trekk. Svett tøy og sengetøy skiftes, og hun får tilbud om vask. Hvis hun skal avkjøles, kan febernedsettende gis i forkant hvis det er forordnet, for å hindre frostanfall.</p>\n<p><b>Hvorfor:</b> Når feberen stiger, er «termostaten» i hypothalamus stilt høyere enn kroppstemperaturen. Nedkjøling gir da skjelving og mer ubehag. Når temperaturen er høy eller synker, hjelper lette klær kroppen å avgi varme. Tørt tøy og vask gir velvære og skåner huden, som allerede er utsatt.</p>\n<p><b>Ressurser:</b> Henny bestemmer selv hva som er behagelig, og vasker ansikt og hender selv hvis hun orker.</p>\n<p><b>3. Tilby væske og næring, og følge opp inntak og utskillelse</b></p>\n<p><b>Hva og hvordan:</b> Pensum anbefaler 2,5–3 liter væske i døgnet ved feber. Henny drikker langt mindre, så sykepleieren tilbyr små mengder ofte, for eksempel hver time når hun er våken, med drikke hun liker, som saft. Glasset står innen rekkevidde, og hun sitter oppreist når hun drikker. Hun tilbys også små, energirike måltider. Mat- og væskeinntak og utskillelse føres daglig. Hun får hyppig munnstell for å holde slimhinnene fuktige.</p>\n<p><b>Hvorfor:</b> Feber øker væsketapet gjennom svette og raskere pust, og det metabolske behovet øker. Eldre har svakere tørstefølelse, så Henny har høy risiko for dehydrering. Munnstell lindrer tørr munn, som er vanlig ved feber og lite drikke.</p>\n<p><b>Ressurser:</b> Henny velger hva hun vil drikke og kan ta glasset selv. Familien kan tilby drikke når de er på besøk.</p>",
    "check": [
-    "Tre tydelige tiltak som lindrer ubehag ved feber",
-    "Tilpasser varme og avkjøling etter om hun fryser eller er varm",
-    "Ser at hun drikker for lite og har risiko for dehydrering",
-    "Følger opp daglig, ikke ukentlig",
-    "Faglig begrunnelse for hvert tiltak",
+    "Tre tiltak som er beskrevet, forklart og begrunnet",
+    "Observasjon, måling og dokumentasjon teller som tiltak",
+    "Tilpasser klær, sengetøy og romtemperatur etter hvordan hun føler seg",
+    "Væske: 2,5–3 liter i døgnet ved feber, og daglig oppfølging av inntak og utskillelse",
+    "Febernedsettende bare som forordnet, også før avkjøling",
+    "Munnstell, vask og tørt tøy",
     "Bruker Hennys ressurser"
    ],
-   "ref": "Kristoffersen mfl. (2021) bind 2: temperatur s. 232–251, væske og ernæring s. 256–300."
+   "ref": "Kristoffersen mfl. (2026) <i>Grunnleggende sykepleie</i> bind 2, 5. utg. kap. 15: forhøyet kroppstemperatur s. 234–236, sykepleie ved forhøyet kroppstemperatur s. 240–243 (tiltak s. 242).",
+   "guide": {
+    "note": "Etter sensormøtet 2.12: Tiltakene må ikke bare lindre ubehag. Observasjoner, målinger og dokumentasjon godtas også.",
+    "levels": [
+     [
+      3,
+      "20 poeng",
+      "Tre relevante tiltak som er beskrevet, forklart og begrunnet. Hvert tiltak er konkret tilpasset Henny og faglig begrunnet, og svaret tar hensyn til ressursene hennes. Selvstendig, med faguttrykk."
+     ],
+     [
+      2,
+      "14 poeng",
+      "Minst to godt redegjorte tiltak, eller tre med noen mangler. Tilpasningen til Henny varierer, med noe hensyn til ressursene og noe begrunnelse."
+     ],
+     [
+      1,
+      "8 poeng",
+      "Få, lite relevante eller overfladiske tiltak, lite tilpasset Henny, svakt faglig forankret og lite hensyn til ressursene."
+     ],
+     [
+      0,
+      "0 poeng",
+      "Ubesvart, feil, svært mangelfullt eller svar på noe annet."
+     ]
+    ],
+    "points": [
+     "Observer og dokumenter temperatur og målested, og andre målinger (RF, puls, BT, kapillærfylning, hud) og allmenntilstand (s. 242).",
+     "Observer og dokumenter infeksjonsparametre (blodprøver og mikrobiologiske svar).",
+     "Tilpass klær, sengetøy og romtemperatur etter hvordan pasienten føler seg.",
+     "Tilby nok næring og væske, 2,5–3 liter per døgn, for å dekke det økte behovet og unngå dehydrering.",
+     "Observer og dokumenter mat- og væskeinntak og utskillelse.",
+     "Gi febernedsettende hvis det er forordnet, eventuelt før avkjøling for å hindre frostanfall.",
+     "Tilby hyppig munnstell for å holde slimhinnene fuktige.",
+     "Tilby vask eller dusj, skift av sengetøy og tørt tøy."
+    ]
+   }
   },
   {
    "label": "7a",
@@ -2367,7 +2562,32 @@ CASES.push({
   }
  ],
  "ansHead": "Løsningsforslag laget med Claude, ikke sensors fasit",
- "checkHead": "Sjekk svaret ditt"
+ "checkHead": "Sjekk svaret ditt",
+ "guideIntro": {
+  "scale": [
+   [
+    "10 %-oppgave",
+    "3",
+    "6",
+    "10"
+   ],
+   [
+    "15 %-oppgave",
+    "4",
+    "8",
+    "15"
+   ],
+   [
+    "20 %-oppgave",
+    "8",
+    "14",
+    "20"
+   ]
+  ],
+  "grades": "A 89–100 · B 77–88 · C 65–76 · D 53–64 · E 41–52 · F 0–40",
+  "verbs": "<b>Beskriv:</b> beskriv temaet med fagspråk. <b>Forklar:</b> beskriv og tydeliggjør: hva, hvordan og hvorfor. <b>Gjør rede for:</b> beskriv, forklar og begrunn, slik at det viser forståelse og selvstendighet.",
+  "note": "Nivå 1 på alt gir F, og nivå 2 på alt gir D. Nivå 3 på én 10 %-oppgave og nivå 2 på resten gir C. Flervalget (oppgave 7) gir 2 poeng per riktige svar, maks 10."
+ }
 });
 
 CASES.push({
@@ -2505,6 +2725,14 @@ function mcWire(c,t,i,X){
   const set=v=>{S.set(key,v);if(!X)saveTask(c.id,i,300);el.innerHTML=mcBody(c,t,i,X);mcWire(c,t,i,X);const f=el.querySelector(v===""?"[data-mc]":X?`[data-mc="${v}"]`:"[data-mcreset]");f&&f.focus({preventScroll:true})};
   el.querySelectorAll("[data-mc]").forEach(b=>b.onclick=()=>set(b.dataset.mc));
   const r=el.querySelector("[data-mcreset]");if(r)r.onclick=()=>set("")}
+// Sensorveiledning per oppgave (brukes der caset har den)
+function sgHTML(g,w){const pts={10:[0,3,6,10],15:[0,4,8,15],20:[0,8,14,20]}[w];
+  return `<details class="sg"><summary>Sensorveiledningen for oppgaven</summary>${g.note?`<p class="sg-note">${g.note}</p>`:""}
+  <div class="sg-lv">${g.levels.map(l=>`<div class="sg-l"><div class="sg-n">Nivå ${l[0]}<span>${l[1]}</span></div><p>${l[2]}</p></div>`).join("")}</div>
+  ${g.points?`<h4>Aktuelle punkter fra pensum</h4><ul>${g.points.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</details>`}
+function sgIntro(g){return `<details class="sg sg-intro"><summary>Sensorveiledningen: nivåer, poeng og karakterer</summary>
+  <table class="sg-t"><tr><th></th><th>Nivå 0</th><th>Nivå 1</th><th>Nivå 2</th><th>Nivå 3</th></tr>${g.scale.map(r=>`<tr><th>${r[0]}</th><td>0</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</table>
+  <p>${g.note}</p><p>${g.verbs}</p><p><b>Karakterer:</b> ${g.grades}</p><p class="sg-note">Nivå 3: høyt nivå, selvstendig, med faguttrykk og svært god forståelse. Nivå 2: middels godt, noen mangler. Nivå 1: lavt nivå, flere mangler. Nivå 0: ubesvart, feil eller svar på noe annet.</p></details>`}
 function renderCase(){
   const c=CASES.find(x=>x.id===current);
   const pane=document.getElementById("casepane");
@@ -2518,7 +2746,7 @@ function renderCase(){
     <div class="jbody${c.vitals.length?"":" novitals"}${c.jcls?" "+c.jcls:""}"><div class="story" data-hlcase="${c.id}">${hlStory(c)}</div>
     ${(()=>{const v=c.vitals.length?`<aside class="vitals"><h3>Observasjoner</h3><dl>${c.vitals.map(v=>`<div><dt>${v[0]}</dt><dd>${v[1]}</dd></div>`).join("")}</dl></aside>`:"";return v})()}</div>
   </article>
-  <div class="tasks">${c.tasks.map((t,i)=>{
+  ${c.guideIntro?sgIntro(c.guideIntro):""}<div class="tasks">${c.tasks.map((t,i)=>{
     const key=X?`syg-exm-${c.id}-${i}`:`syg-ans-${c.id}-${i}`;
     if(t.mc)return `<div class="task"><div class="tmeta"><span class="tnum">Oppgave ${t.label||i+1}</span><span class="badge b10">${t.verb} · ${t.points} poeng</span></div><p class="q">${t.q}</p><div id="mc-${c.id}-${i}">${mcBody(c,t,i,X)}</div></div>`;
     const cls=!t.weight?"b0":t.weight===10?"b10":t.weight===15?"b15":"b20";
@@ -2532,7 +2760,7 @@ function renderCase(){
       ${(t.answer||t.check)?`<div class="answer" id="ans-${i}"${X&&X.stage==="done"?"":" hidden"}>
         ${t.answer?`<h4>${hLab}</h4><div class="model">${t.answer}</div>`:""}
         ${t.check?`<div class="check"><h4>${c.checkHead||"Sensor ser etter"}</h4><ul>${t.check.map((k,j)=>`<li><label><input type="checkbox" id="chk-${c.id}-${i}-${j}"> ${k}</label></li>`).join("")}</ul></div>`:""}
-        ${t.ref?`<p class="ref">Pensum: ${t.ref}</p>`:""}
+        ${t.ref?`<p class="ref">Pensum: ${t.ref}</p>`:""}${t.guide?sgHTML(t.guide,t.weight):""}
       </div>`:""}</div>`}).join("")}</div>`;
   c.tasks.forEach((t,i)=>{
     if(t.mc){mcWire(c,t,i,X);return}
@@ -4259,7 +4487,7 @@ body.on-hjem header.top{display:none}
   {k:"rf",t:"Respirasjonsfrekvens",n:"Normalt ca. 12–20 per minutt hos voksne. Telles i et helt minutt.",
    re:/(?:puster|respirasjonsfrekvens(?:en)?(?:\s+(?:er|på))?|pustefrekvensen(?:\s+(?:til|er))?|RF)\s*(\d{1,2})(?:\s*(?:ganger\s+i\s+minuttet|pr\.?\s*min\.?|per\s+min(?:utt)?))?/gi,
    f:m=>{const v=+m[1];return v<9?["Svært lav, kan tyde på alvorlig tilstand","bad"]:v<12?["Under normalt (bradypné)","warn"]:v<=20?["Innenfor normalt","ok"]:v>=25?["Høy (takypné), kan tyde på alvorlig tilstand","bad"]:["Over normalt (takypné)","warn"]}},
-  {k:"sp",t:"Oksygenmetning (SpO₂)",n:"Normalt 95–100 %. Ved KOLS kan legen sette et lavere mål, ofte 88–92 %.",
+  {k:"sp",t:"Oksygenmetning (SpO₂)",n:"Normalt rundt 97 % (pensum), vanligvis 95–100 %. Ved KOLS kan legen sette et lavere mål, ofte 88–92 %.",
    re:/(?:SpO[₂2](?:\s+(?:er|på))?|oksygenmetning(?:en)?(?:\s+(?:til|er|på))?)\s*(\d{2,3})\s*%/gi,
    f:m=>{const v=+m[1];return v>=95?["Innenfor normalt","ok"]:v>=92?["Litt lav","warn"]:["Lav, kan tyde på hypoksi","bad"]}},
   {k:"pu",t:"Puls",n:"Normalt 60–100 slag per minutt. Vurder også rytme og fylde.",
@@ -4461,6 +4689,15 @@ body.on-hjem header.top{display:none}
 .sen-err{color:var(--bad);font-size:14px;margin:8px 0 0;min-height:1em}
 :root[data-theme="dark"] .sen-p.m{background:#3A1E2A;color:#FF8F86}:root[data-theme="dark"] .sen-p.o{background:#3A2E1A;color:#F5C46B}:root[data-theme="dark"] .sen-p.l{background:#16352A;color:#5ED394}
 @media (max-width:760px){.sen-row{grid-template-columns:1fr;gap:6px}.sen-head{display:none}}
+</style>
+<style id="sensorveiledning">
+.sg{margin:18px 0 0;border:1px solid var(--line);padding:0}.sg summary{cursor:pointer;padding:12px 16px;font-weight:500;list-style-position:inside}
+.sg[open] summary{border-bottom:1px solid var(--line)}.sg>*:not(summary){margin-left:16px;margin-right:16px}.sg>p:first-of-type{margin-top:14px}
+.sg-intro{margin:0 0 24px}.sg-note{color:var(--muted);font-size:14.5px}.sg-lv{display:grid;gap:0;margin-top:12px;margin-bottom:6px}
+.sg-l{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:10px 0;border-top:1px solid var(--line)}.sg-l:first-child{border-top:0}.sg-l p{margin:0}
+.sg-n{font-weight:500}.sg-n span{display:block;font-weight:400;color:var(--muted);font-size:13.5px}.sg h4{margin:14px 16px 6px}.sg ul{margin-bottom:16px}
+.sg-t{border-collapse:collapse;margin:14px 16px 4px;font-variant-numeric:tabular-nums}.sg-t th,.sg-t td{padding:6px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px}.sg-t th{font-weight:500}
+@media (max-width:600px){.sg-l{grid-template-columns:1fr;gap:4px}.sg-t th,.sg-t td{padding:6px 7px}}
 </style>
 <style id="natt">
 /* Nattmodus: mørk marineblå. Ligger sist. */
