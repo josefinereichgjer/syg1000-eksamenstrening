@@ -4413,6 +4413,55 @@ body.on-hjem header.top{display:none}
 @media (prefers-reduced-motion:no-preference){.pc-stack i{animation:pcUp .5s cubic-bezier(.2,.7,.2,1) both;transform-origin:bottom}@keyframes pcUp{from{transform:scaleY(0)}}}
 </style>
 <style>.qz-fb:focus,.qz-fb:focus-visible,.qz-fb[tabindex]:focus{outline:none!important;box-shadow:none!important}</style>
+<script>
+// ---- Privat sensorbegrunnelse: bare for brukeren josefinegjertsen ----
+// Innholdet ligger kryptert her. Det låses opp én gang med en kode og lagres deretter bare på brukeren (Firestore).
+(function(){
+ const OWNER="josefinegjertsen",CASE="eksamen-2026-nov",BLOB={"s": "gwn3TGbyJU1k85HoCIizAw==", "i": "5L/kC4QWX5TC4obW", "c": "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"};
+ const ref=()=>Acct.db.collection("accounts").doc(Acct.uid).collection("images").doc("zz-sensor");
+ let cache={uid:null,data:undefined};
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const ub=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+ async function unlock(code){const k0=await crypto.subtle.importKey("raw",new TextEncoder().encode(code.trim().toLowerCase()),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:ub(BLOB.s),iterations:200000,hash:"SHA-256"},k0,{name:"AES-GCM",length:256},false,["decrypt"]);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(BLOB.i)},k,ub(BLOB.c)))}
+ const L={m:"Mye tapt",o:"Noe tapt",l:"Lite tapt"};
+ function view(d){return `<div class="sen-k">Privat · bare synlig for deg</div><h3 class="sen-h">Sensors begrunnelse: karakter ${esc(d.grade)}</h3><p class="sen-sum">${esc(d.sum)}</p>
+  <div class="sen-row sen-head"><div>Oppgave og vekt</div><div>Sensor skrev</div><div>Konkret feil</div><div>Slik får du poengene</div></div>
+  ${d.rows.map(r=>`<div class="sen-row"><div><b>${esc(r[0])} · ${esc(r[1])}</b><div class="sen-w"><i style="width:${r[2]*5}%"></i></div>${r[2]} % · <span class="sen-p ${r[3]}">${L[r[3]]}</span></div><div class="sen-s">${esc(r[4])}</div><div>${esc(r[5])}</div><div class="sen-f">${esc(r[6])}</div></div>`).join("")}
+  <p class="sen-note">Grå strek viser hvor mye oppgaven teller. «Mye», «noe» og «lite tapt» er et anslag ut fra sensors ord.</p>`}
+ function form(){return `<div class="sen-k">Privat</div><form class="sen-form"><label for="senCode">Kode fra Claude for å låse opp sensorbegrunnelsen</label><div class="sen-in"><input id="senCode" autocomplete="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx-xxxx" aria-describedby="senErr"><button class="btn primary" type="submit">Lås opp</button></div><p id="senErr" class="sen-err" aria-live="polite"></p></form>`}
+ async function draw(){
+  const pane=document.getElementById("casepane");if(!pane)return;let sec=document.getElementById("senSec");
+  const ok=typeof current!=="undefined"&&current===CASE&&Acct.uid&&Acct.db&&Acct.name===OWNER;
+  if(!ok){sec&&sec.remove();return}
+  if(cache.uid!==Acct.uid){cache={uid:Acct.uid,data:undefined};try{const d=await ref().get();cache.data=d.exists?JSON.parse(d.data().data):null}catch(e){cache.data=null}}
+  if(current!==CASE||!Acct.uid)return;
+  if(!sec||!pane.contains(sec)){sec=document.createElement("section");sec.id="senSec";sec.className="sen";sec.setAttribute("aria-label","Privat sensorbegrunnelse");pane.append(sec)}
+  if(cache.data){sec.innerHTML=view(cache.data);return}
+  sec.innerHTML=form();const f=sec.querySelector("form"),inp=sec.querySelector("#senCode"),er=sec.querySelector("#senErr");inp.oninput=()=>er.textContent="";
+  f.onsubmit=async e=>{e.preventDefault();if(!inp.value.trim()){er.textContent="Skriv inn koden først.";return}
+   try{const txt=await unlock(inp.value),d=JSON.parse(txt);await ref().set({data:txt,updated:Date.now()});cache.data=d;draw()}
+   catch(x){er.textContent=x&&x.name==="OperationError"?"Koden stemmer ikke. Sjekk at du har skrevet den riktig.":"Fikk ikke lagret. Prøv igjen."}}}
+ window.senDraw=draw;
+ const rc=window.renderCase;if(typeof rc==="function")window.renderCase=function(){const r=rc.apply(this,arguments);draw();return r};
+ const au=window.acctUI;if(typeof au==="function")window.acctUI=function(){const r=au.apply(this,arguments);setTimeout(draw,0);return r};
+ draw();
+})();
+</script>
+<style id="sensor">
+.sen{margin:56px 0 0;padding:0;font-size:15px;line-height:1.55}
+.sen-k{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--purple)}.sen-h{font-size:20px;font-weight:500;margin:6px 0 8px}
+.sen-sum{color:var(--muted);margin:0 0 18px}.sen-row{display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.sen-head{font-size:12.5px;color:var(--muted);padding-bottom:6px}.sen-head+.sen-row{border-top:1px solid var(--line)}
+.sen-w{height:5px;background:var(--line);margin:7px 0 8px;border-radius:3px}.sen-w i{display:block;height:100%;background:var(--muted);border-radius:3px}
+.sen-p{font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap}.sen-p.m{background:#FBE9E7;color:#B91C1C}.sen-p.o{background:#FDF1DC;color:#8A4B00}.sen-p.l{background:#E6F4EA;color:#0F6B33}
+.sen-s{color:var(--muted);font-style:italic}.sen-note{font-size:13.5px;color:var(--muted);margin:14px 0 0}
+.sen-form label{display:block;margin:8px 0 8px}.sen-in{display:flex;gap:10px;flex-wrap:wrap}.sen-in input{font:inherit;padding:10px 12px;border:1px solid var(--ctl,#999);background:transparent;color:var(--ink);min-width:240px;flex:1;max-width:340px}
+.sen-err{color:var(--bad);font-size:14px;margin:8px 0 0;min-height:1em}
+:root[data-theme="dark"] .sen-p.m{background:#3A1E2A;color:#FF8F86}:root[data-theme="dark"] .sen-p.o{background:#3A2E1A;color:#F5C46B}:root[data-theme="dark"] .sen-p.l{background:#16352A;color:#5ED394}
+@media (max-width:760px){.sen-row{grid-template-columns:1fr;gap:6px}.sen-head{display:none}}
+</style>
 <style id="natt">
 /* Nattmodus: mørk marineblå. Ligger sist. */
 .themebtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;flex:none}
