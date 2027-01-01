@@ -3361,18 +3361,28 @@ const ptOM={};const ptOpts=m=>ptOM[m.id]||(ptOM[m.id]=ptMix(m.o.map((t,i)=>[t,i]
 // Spørsmål som bygger på det forrige, holdes sammen når rekkefølgen blandes
 const PT_FOLLOW={m5:"m4",m19:"m7",e2:"e1"};
 function ptRandOrd(L){const g=[],at={};L.forEach((x,i)=>{const f=PT_FOLLOW[x.id];if(f&&at[f]!=null)g[at[f]].push(i);else{at[x.id]=g.length;g.push([i])}});return ptMix(g).flat()}
-function ptList(){if(uMode!=="MC")return PT[uMode];return PT.MC.filter(m=>ptNeed==="all"||m.n===ptNeed)}
-function ptSeq(){const L=ptList(),k=uMode+ptNeed;if(!ptOrd[k]||ptOrd[k].length!==L.length)ptOrd[k]=ptRandOrd(L);return ptOrd[k].map(i=>L[i])}
+// Lagrede kort: ligger i stars med «pt:» foran id-en, så de følger brukeren mellom enheter
+const ptFE={FF:"all",EQ:"all"};const ptIsSaved=x=>stars.has("pt:"+x.id);
+function ptKey(){return uMode+(uMode==="MC"?ptNeed:ptFE[uMode])}
+function ptList(){if(uMode!=="MC")return ptFE[uMode]==="saved"?PT[uMode].filter(ptIsSaved):PT[uMode];return PT.MC.filter(m=>ptNeed==="all"||(ptNeed==="saved"?ptIsSaved(m):m.n===ptNeed))}
+function ptFiltHTML(){const chev=`<svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
+  if(uMode==="MC"){const ks=[...new Set(PT.MC.map(m=>m.n))],ns=PT.MC.filter(ptIsSaved).length;return `<label class="pt-sel"><span class="pt-sel-l">Tema</span><select id="ptNeedSel"><option value="all"${ptNeed==="all"?" selected":""}>Alle temaer (${PT.MC.length})</option><option value="saved"${ptNeed==="saved"?" selected":""}>Lagrede (${ns})</option>${ks.map(k=>`<option value="${k}"${ptNeed===k?" selected":""}>${PTN[k]} (${PT.MC.filter(m=>m.n===k).length})</option>`).join("")}</select>${chev}</label>`}
+  const A=PT[uMode],ns=A.filter(ptIsSaved).length;return `<label class="pt-sel"><span class="pt-sel-l">Vis</span><select id="ptFESel"><option value="all"${ptFE[uMode]==="all"?" selected":""}>Alle (${A.length})</option><option value="saved"${ptFE[uMode]==="saved"?" selected":""}>Lagrede (${ns})</option></select>${chev}</label>`}
+function ptSeq(){const L=ptList(),k=ptKey();if(!ptOrd[k]||ptOrd[k].length!==L.length)ptOrd[k]=ptRandOrd(L);return ptOrd[k].map(i=>L[i])}
 const PTN={R:"Respirasjon",S:"Sirkulasjon",T:"Temperatur",V:"Væske og ernæring",E:"Eliminasjon",A:"Aktivitet",O:"Søvn og hvile",H:"Personlig hygiene",X:"Seksualitet",G:"Sykepleieprosessen og smittevern"};
 function renderPT(){
   document.querySelectorAll("[data-umode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.umode===uMode));
   document.querySelector("#v-utd .u-layout").hidden=true;const lg=document.getElementById("ulegend");if(lg)lg.hidden=true;
   const el=document.getElementById("ptrain");el.hidden=false;
-  const L=ptSeq(),n=L.length;let i=ptIdx[uMode];if(i<0)i=n-1;if(i>=n)i=0;ptIdx[uMode]=i;const it=L[i];
+  const L=ptSeq(),n=L.length;
+  if(!n){el.innerHTML=`${ptFiltHTML()}<div class="pt-card pt-empty"><p>Du har ikke lagret noen kort her ennå.</p><p>Trykk på bokmerket øverst til høyre på et kort for å lagre det.</p></div>`;
+    const bk=()=>{renderPT()};if(document.getElementById("ptNeedSel"))document.getElementById("ptNeedSel").onchange=e=>{ptNeed=e.target.value;ptIdx.MC=0;bk()};
+    if(document.getElementById("ptFESel"))document.getElementById("ptFESel").onchange=e=>{ptFE[uMode]=e.target.value;ptIdx[uMode]=0;bk()};return}
+  let i=ptIdx[uMode];if(i<0)i=n-1;if(i>=n)i=0;ptIdx[uMode]=i;const it=L[i];
   const mcOk=Object.values(ptP.mc).filter(v=>v===1).length,ffN=Object.keys(ptP.ff).length,eqN=Object.keys(ptP.eq).length,st=ptStreak();
   const head=`<div class="pt-stat"><span><b>${st}</b> ${st===1?"dag":"dager"} på rad</span><span>Mini-caser <b>${mcOk}</b>/${PT.MC.length}</span><span>Finn feilen <b>${ffN}</b>/${PT.FF.length}</span><span>Eksamen <b>${eqN}</b>/${PT.EQ.length}</span></div>`;
   const intro={MC:"Les kort om pasienten og velg det beste svaret. Du får forklaringen med en gang.",FF:"Her er et svakt eksamenssvar. Finn det sensor ville trukket for.",EQ:"Spørsmål som går igjen på eksamen. Skriv svaret, og rett deg selv med sjekklisten."}[uMode];
-  let filt="";if(uMode==="MC"){const ks=[...new Set(PT.MC.map(m=>m.n))];filt=`<label class="pt-sel"><span class="pt-sel-l">Tema</span><select id="ptNeedSel"><option value="all"${ptNeed==="all"?" selected":""}>Alle temaer (${PT.MC.length})</option>${ks.map(k=>`<option value="${k}"${ptNeed===k?" selected":""}>${PTN[k]} (${PT.MC.filter(m=>m.n===k).length})</option>`).join("")}</select><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></label>`}
+  let filt=ptFiltHTML();
   let body="";
   if(uMode==="MC"){const p=ptPick[it.id],done=p!=null,ok=p===0;
     body=`<div class="pt-tag">${PTN[it.n]}</div><p class="pt-case">${ptE(it.c)}</p><p class="pt-q">${ptE(it.q)}</p><div class="qz-opts">${ptOpts(it).map(([t,k])=>{const cls=!done?"":k===0?" ok":k===p?" bad":"";return `<button type="button" class="qz-opt${cls}" data-mco="${k}"${done?" disabled":""} aria-pressed="${k===p}"><span class="bx">${done&&k===0?"✓":done&&k===p?"✗":""}</span><span>${ptE(t)}</span></button>`}).join("")}</div>${done?`${ok?`<div class="qz-fb ok" role="status">Riktig!</div>`:""}<p class="pt-why"><b>Hvorfor:</b> ${ptE(it.w)}</p>`:""}`}
@@ -3384,11 +3394,16 @@ function renderPT(){
     body=`<div class="pt-tag">${ptE(it.v)} · ${it.w} %${it.f?" · Fra eksamen din":""}</div><p class="pt-case">${ptE(it.sc)}</p><p class="pt-q">${ptE(it.q)}</p><textarea class="pt-txt" id="eqTxt" rows="8" aria-label="Ditt svar" placeholder="Skriv svaret ditt her, i hele setninger og med fagbegreper …">${ptE(txt)}</textarea><p class="pt-meta" id="eqWords">${txt.trim()?txt.trim().split(/\s+/).length:0} ord · lagres automatisk</p>
     ${sh?`<div class="pt-check"><div class="pt-tag">Sjekk svaret ditt</div>${it.k.map((t,k)=>`<label class="pt-ck"><input type="checkbox" data-eqk="${k}"${tk.has(k)?" checked":""}><span>${ptE(t)}</span></label>`).join("")}<p class="pt-meta"><b id="eqScore">${tk.size}</b> av ${it.k.length} punkter</p><p class="pt-why"><b>Tips:</b> ${ptE(it.tips)}</p></div>`:`<div class="row pt-row"><button type="button" class="btn primary" id="eqShow">Vis sjekkliste</button></div>`}`}
   const nk=uMode+":"+it.id,anim=el.dataset.last!==nk;el.dataset.last=nk;
-  el.innerHTML=`${head}<p class="pt-intro">${intro}</p>${filt}<div class="pt-card${anim?" pt-in":""}">${body}</div><div class="pt-nav"><button type="button" class="btn" id="ptPrev">← Forrige</button><span class="pt-meta">${i+1} / ${n}</span><button type="button" class="btn" id="ptNext">Neste →</button></div><div class="pt-nav2"><button type="button" class="btn" id="ptShuf">Bland</button>${uMode==="MC"||uMode==="FF"?`<button type="button" class="btn" id="ptReset">Prøv igjen</button>`:""}</div>`;
+  el.innerHTML=`${head}<p class="pt-intro">${intro}</p>${filt}<div class="pt-card${anim?" pt-in":""}"><button type="button" class="pt-bm" id="ptBm" aria-pressed="${ptIsSaved(it)}" aria-label="${ptIsSaved(it)?"Fjern fra lagrede":"Lagre kortet"}" title="${ptIsSaved(it)?"Lagret":"Lagre"}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>${body}</div><div class="pt-nav"><button type="button" class="btn" id="ptPrev">← Forrige</button><span class="pt-meta">${i+1} / ${n}</span><button type="button" class="btn" id="ptNext">Neste →</button></div><div class="pt-nav2"><button type="button" class="btn" id="ptShuf">Bland</button>${uMode==="MC"||uMode==="FF"?`<button type="button" class="btn" id="ptReset">Prøv igjen</button>`:""}</div>`;
   const $=id=>document.getElementById(id),go=d=>{ptIdx[uMode]+=d;renderPT();el.scrollIntoView({block:"start"})};
   $("ptPrev").onclick=()=>go(-1);$("ptNext").onclick=()=>go(1);
-  $("ptShuf").onclick=()=>{const k=uMode+ptNeed;ptOrd[k]=ptRandOrd(L);L.forEach(x=>delete ptOM[x.id]);ptIdx[uMode]=0;renderPT()};
+  $("ptShuf").onclick=()=>{const k=ptKey();ptOrd[k]=ptRandOrd(L);L.forEach(x=>delete ptOM[x.id]);ptIdx[uMode]=0;renderPT()};
   if($("ptReset"))$("ptReset").onclick=()=>{if(uMode==="MC")delete ptPick[it.id];else{delete ptSel[it.id];delete ptChecked[it.id]}renderPT()};
+  if($("ptBm"))$("ptBm").onclick=()=>{const k="pt:"+it.id,b=$("ptBm");if(stars.has(k))stars.delete(k);else stars.add(k);const on=stars.has(k);
+    b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Fjern fra lagrede":"Lagre kortet");b.title=on?"Lagret":"Lagre";
+    S.set("syg-stars",[...stars]);if(typeof acctSave==="function")acctSave();const sel=$("ptNeedSel")||$("ptFESel");
+    if(sel){const o=sel.querySelector('option[value="saved"]');const A=uMode==="MC"?PT.MC:PT[uMode];o.textContent=`Lagrede (${A.filter(ptIsSaved).length})`}};
+  if($("ptFESel"))$("ptFESel").onchange=e=>{ptFE[uMode]=e.target.value;ptIdx[uMode]=0;renderPT();$("ptFESel").focus({preventScroll:true})};
   if($("ptNeedSel"))$("ptNeedSel").onchange=e=>{ptNeed=e.target.value;ptIdx.MC=0;renderPT();$("ptNeedSel").focus({preventScroll:true})};
   el.querySelectorAll("[data-mco]").forEach(b=>b.onclick=()=>{const k=+b.dataset.mco;ptPick[it.id]=k;window.sygLog&&sygLog("o");ptP.mc[it.id]=k===0?1:0;ptSave();renderPT();const w=el.querySelector(".qz-fb");w&&w.focus&&w.setAttribute("tabindex","-1");w&&w.focus({preventScroll:true})});
   el.querySelectorAll("[data-ffo]").forEach(b=>b.onclick=()=>{const s2=ptSel[it.id]||(ptSel[it.id]=new Set()),k=+b.dataset.ffo;s2.has(k)?s2.delete(k):s2.add(k);renderPT();const f=el.querySelector(`[data-ffo="${k}"]`);f&&f.focus({preventScroll:true})});
@@ -4698,6 +4713,13 @@ body.on-hjem header.top{display:none}
 .sg-n{font-weight:500}.sg-n span{display:block;font-weight:400;color:var(--muted);font-size:13.5px}.sg h4{margin:14px 16px 6px}.sg ul{margin-bottom:16px}
 .sg-t{border-collapse:collapse;margin:14px 16px 4px;font-variant-numeric:tabular-nums}.sg-t th,.sg-t td{padding:6px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px}.sg-t th{font-weight:500}
 @media (max-width:600px){.sg-l{grid-template-columns:1fr;gap:4px}.sg-t th,.sg-t td{padding:6px 7px}}
+</style>
+<style id="bokmerke">
+.pt-card{position:relative}.pt-bm{position:absolute;top:14px;right:14px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);z-index:2}
+.pt-bm svg path{fill:none;transition:fill .15s}.pt-bm[aria-pressed="true"]{color:var(--purple)}.pt-bm[aria-pressed="true"] svg path{fill:currentColor}
+.pt-bm:hover{color:var(--purple)}.pt-bm:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.pt-card .pt-tag{padding-right:48px}.pt-empty p{margin:0 0 6px;color:var(--muted)}.pt-empty p:first-child{color:var(--ink);font-weight:500}
+@media (prefers-reduced-motion:no-preference){.pt-bm[aria-pressed="true"] svg{animation:bmPop .25s ease}@keyframes bmPop{50%{transform:scale(1.18)}}}
 </style>
 <style id="natt">
 /* Nattmodus: mørk marineblå. Ligger sist. */
